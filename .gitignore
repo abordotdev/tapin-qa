@@ -1,0 +1,75 @@
+# === Secrets ===
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.json
+credentials.json
+serviceAccount*.json
+firebase-adminsdk*.json
+.firebaserc.local
+
+# === Local machine settings and scratch files ===
+.claude/settings.local.json
+.claude/scratch/
+.cursor/scratch/
+.superpowers/
+.playwright-mcp/
+scratch/
+scratchpad/
+transcripts/
+*.transcript.md
+notes-private/
+docs/private/
+
+# === Local databases and logs ===
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+firestore-debug.log
+firebase-debug.log
+
+# === Dependencies and build output ===
+node_modules/
+dist/
+dist-*/
+build/
+out/
+.astro/
+.vite/
+.cache/
+.tmp/
+tmp/
+coverage/
+
+# === Test output ===
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+.test-home/
+
+# === OS and editor files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+
+
+# === Local working notes ===
+STAN.md
+PYTANIA.md
+
+# Firebase CLI local cache
+.firebase/
+.local-data/
+
+# Generated documentation exports; Markdown sources live in docs/.
+output/

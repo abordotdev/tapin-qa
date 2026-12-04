@@ -1,0 +1,42 @@
+{
+  "name": "tapin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "node scripts/local-server.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:integration": "node --test \"tests/integration/**/*.test.mjs\"",
+    "test:rules": "node scripts/test-rules.mjs",
+    "test:e2e": "node scripts/test-browser.mjs",
+    "lint": "eslint public/js scripts tests playwright.config.mjs eslint.config.mjs --max-warnings=0",
+    "format": "prettier --write public/js scripts tests *.json *.mjs",
+    "format:check": "prettier --check public/js scripts tests *.json *.mjs",
+    "prepare": "husky",
+    "version:app": "node scripts/version.mjs"
+  },
+  "lint-staged": {
+    "*.{js,mjs}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "*.{css,html,json}": "prettier --write"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.0",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@firebase/util": "^1.15.3",
+    "@playwright/test": "^1.63.0",
+    "eslint": "^10.0.0",
+    "eslint-config-prettier": "^10.1.8",
+    "firebase": "^12.19.0",
+    "globals": "^16.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.6.2"
+  }
+}
