@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tapin — napis jak przyciski</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e8e9ec;
+        color: #485d73;
+        font:
+          15px/1.55 'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: auto;
+        padding: 46px 36px;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 400;
+        letter-spacing: -0.7px;
+        margin: 0 0 8px;
+      }
+      .intro {
+        font-size: 14px;
+        color: #6a7d8d;
+        margin: 0;
+      }
+      .showcase {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        padding: 46px 20px 28px;
+        min-height: 295px;
+      }
+      .icon {
+        width: 90px;
+        height: 90px;
+        box-shadow:
+          5px 6px 10px #bdc6d0,
+          -5px -5px 10px #fff;
+        border-radius: 24px;
+      }
+      .word {
+        width: 450px;
+        display: block;
+      }
+      .details {
+        display: flex;
+        gap: 32px;
+        justify-content: center;
+        font-size: 12px;
+        color: #6c8294;
+        margin-bottom: 38px;
+      }
+      .detail {
+        border-top: 1px solid #c6cfd8;
+        padding-top: 10px;
+      }
+      .context {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 70px;
+        align-items: center;
+        padding-top: 32px;
+        border-top: 1px solid #c6cfd8;
+      }
+      .copy h2 {
+        font-size: 23px;
+        font-weight: 400;
+        margin: 0 0 12px;
+      }
+      .copy p {
+        font-size: 14px;
+        color: #687d8d;
+        max-width: 380px;
+      }
+      .real-button {
+        font:
+          600 13px 'Segoe UI',
+          sans-serif;
+        color: #485d73;
+        border: 1px solid #ffffff73;
+        border-radius: 999px;
+        background: linear-gradient(145deg, #eff1f5, #dfe3e9);
+        box-shadow:
+          5px 5px 10px #c1c7d0,
+          -5px -5px 10px #fff;
+        padding: 15px 24px;
+        display: inline-block;
+        margin-top: 12px;
+      }
+      .phone {
+        border: 1px solid #ffffff85;
+        border-radius: 30px;
+        padding: 24px;
+        background: #e8e9ec;
+        box-shadow:
+          11px 13px 20px #bdc3ce,
+          -10px -10px 20px #fff;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 84px;
+        margin-bottom: 22px;
+      }
+      .header .icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+      }
+      .header .word {
+        width: 180px;
+      }
+      .tile {
+        border: 1px solid #ffffff75;
+        border-radius: 28px;
+        padding: 22px 19px;
+        background: #e8e9ec;
+        box-shadow:
+          10px 12px 18px #bec5cf,
+          -9px -9px 18px #fff;
+      }
+      .tile h3 {
+        margin: 0 0 20px;
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px;
+        border: 1px solid #ffffff75;
+        border-radius: 18px;
+        box-shadow:
+          inset 5px 6px 9px #bac2ce,
+          inset -5px -5px 9px #fff;
+      }
+      .stats span {
+        text-align: center;
+        font-size: 10px;
+      }
+      .stats b {
+        display: block;
+        font-size: 20px;
+        font-weight: 400;
+      }
+      .tile .real-button {
+        width: 100%;
+        text-align: center;
+        margin-top: 24px;
+      }
+      .caption {
+        font-size: 11px;
+        color: #6c8191;
+        text-align: center;
+        margin: 23px 0 0;
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 30px 22px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+        .showcase {
+          padding: 30px 0;
+          gap: 12px;
+          min-height: 215px;
+        }
+        .icon {
+          width: 55px;
+          height: 55px;
+          border-radius: 16px;
+        }
+        .word {
+          width: calc(100% - 67px);
+          max-width: 350px;
+        }
+        .details {
+          gap: 15px;
+          font-size: 11px;
+        }
+        .context {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .phone {
+          width: 100%;
+          max-width: 380px;
+          margin: auto;
+        }
+        .header .word {
+          max-width: calc(100% - 60px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Tapin — jak przyciski w aplikacji</h1>
+      <p class="intro">Wyższe „i”, kropka i dwa półkola. Perłowa powierzchnia i miękki relief.</p>
+      <div class="showcase">
+        <img
+          class="icon"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+          alt=""
+        /><img
+          class="word"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii01IC00IDMxNiAxNzAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVGFwaW4iPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZmYxZjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkZmUzZTkiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJ1dHRvbiIgeD0iLTMwJSIgeT0iLTQwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTkwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMy41IiBkeT0iNCIgc3RkRGV2aWF0aW9uPSIyLjciIGZsb29kLWNvbG9yPSIjYjdjMWNkIi8+PGZlRHJvcFNoYWRvdyBkeD0iLTMiIGR5PSItMyIgc3RkRGV2aWF0aW9uPSIyLjUiIGZsb29kLWNvbG9yPSIjZmZmZmZmIi8+PC9maWx0ZXI+PC9kZWZzPjxnIGZpbHRlcj0idXJsKCNidXR0b24pIj48cGF0aCBkPSJNMTUgNTRINzBNNDIuNSA1NFYxMTkgTTEyMSA4NVYxMjBNMTIxIDEwMWMwLTI1LTM5LTI1LTM5IDBzMzkgMjUgMzkgMCBNMTQ5IDg0VjE0M00xNDkgMTAxYzAtMjUgNDAtMjUgNDAgMHMtNDAgMjUtNDAgMCBNMjE3IDYxVjExOSBNMjUwIDg0VjExOU0yNTAgOTljMC0yMyAzOC0yMyAzOCAwdjIwIiBzdHJva2U9IiNmN2Y5ZmIiIHN0cm9rZS13aWR0aD0iMTAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE1IDU0SDcwTTQyLjUgNTRWMTE5IE0xMjEgODVWMTIwTTEyMSAxMDFjMC0yNS0zOS0yNS0zOSAwczM5IDI1IDM5IDAgTTE0OSA4NFYxNDNNMTQ5IDEwMWMwLTI1IDQwLTI1IDQwIDBzLTQwIDI1LTQwIDAgTTIxNyA2MVYxMTkgTTI1MCA4NFYxMTlNMjUwIDk5YzAtMjMgMzgtMjMgMzggMHYyMCIgc3Ryb2tlPSJ1cmwoI3N1cmZhY2UpIiBzdHJva2Utd2lkdGg9IjguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjE3IiBjeT0iMzkiIHI9IjciIGZpbGw9InVybCgjc3VyZmFjZSkiIHN0cm9rZT0iI2Y3ZjlmYiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg1YWFiNyIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwNSAyOWExMiAxMiAwIDAgMSAyNCAwTTE5NiAyOGEyMSAyMSAwIDAgMSA0MiAwIi8+PC9nPjwvZz48L3N2Zz4="
+          alt="Tapin z wyższym i"
+        />
+      </div>
+      <div class="details">
+        <span class="detail">Wydłużony trzon „i”</span
+        ><span class="detail">Światło z lewej, cień z prawej</span
+        ><span class="detail">Kolory przycisków</span>
+      </div>
+      <section class="context">
+        <div class="copy">
+          <h2>Ten sam materiał co w interfejsie</h2>
+          <p>
+            Powierzchnia liter używa kolorów przycisków aplikacji. Biała krawędź i szaroniebieski
+            cień nadają im delikatne wypuklenie.
+          </p>
+          <div class="real-button">Przycisk z aplikacji</div>
+        </div>
+        <div class="phone">
+          <div class="header">
+            <img
+              class="icon"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+              alt=""
+            /><img
+              class="word"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii01IC00IDMxNiAxNzAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iVGFwaW4iPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNlZmYxZjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkZmUzZTkiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9ImJ1dHRvbiIgeD0iLTMwJSIgeT0iLTQwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTkwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMy41IiBkeT0iNCIgc3RkRGV2aWF0aW9uPSIyLjciIGZsb29kLWNvbG9yPSIjYjdjMWNkIi8+PGZlRHJvcFNoYWRvdyBkeD0iLTMiIGR5PSItMyIgc3RkRGV2aWF0aW9uPSIyLjUiIGZsb29kLWNvbG9yPSIjZmZmZmZmIi8+PC9maWx0ZXI+PC9kZWZzPjxnIGZpbHRlcj0idXJsKCNidXR0b24pIj48cGF0aCBkPSJNMTUgNTRINzBNNDIuNSA1NFYxMTkgTTEyMSA4NVYxMjBNMTIxIDEwMWMwLTI1LTM5LTI1LTM5IDBzMzkgMjUgMzkgMCBNMTQ5IDg0VjE0M00xNDkgMTAxYzAtMjUgNDAtMjUgNDAgMHMtNDAgMjUtNDAgMCBNMjE3IDYxVjExOSBNMjUwIDg0VjExOU0yNTAgOTljMC0yMyAzOC0yMyAzOCAwdjIwIiBzdHJva2U9IiNmN2Y5ZmIiIHN0cm9rZS13aWR0aD0iMTAuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE1IDU0SDcwTTQyLjUgNTRWMTE5IE0xMjEgODVWMTIwTTEyMSAxMDFjMC0yNS0zOS0yNS0zOSAwczM5IDI1IDM5IDAgTTE0OSA4NFYxNDNNMTQ5IDEwMWMwLTI1IDQwLTI1IDQwIDBzLTQwIDI1LTQwIDAgTTIxNyA2MVYxMTkgTTI1MCA4NFYxMTlNMjUwIDk5YzAtMjMgMzgtMjMgMzggMHYyMCIgc3Ryb2tlPSJ1cmwoI3N1cmZhY2UpIiBzdHJva2Utd2lkdGg9IjguNSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjE3IiBjeT0iMzkiIHI9IjciIGZpbGw9InVybCgjc3VyZmFjZSkiIHN0cm9rZT0iI2Y3ZjlmYiIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg1YWFiNyIgc3Ryb2tlLXdpZHRoPSIyLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTIwNSAyOWExMiAxMiAwIDAgMSAyNCAwTTE5NiAyOGEyMSAyMSAwIDAgMSA0MiAwIi8+PC9nPjwvZz48L3N2Zz4="
+              alt="Tapin"
+            />
+          </div>
+          <div class="tile">
+            <h3>Twoje studio</h3>
+            <div class="stats">
+              <span><b>—</b>Łącznie</span><span><b>—</b>Ten tydzień</span
+              ><span><b>—</b>Zapisy</span>
+            </div>
+            <div class="real-button">Zobacz ogłoszenie</div>
+          </div>
+          <p class="caption">Makieta nagłówka — bez danych studia</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

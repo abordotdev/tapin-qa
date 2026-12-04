@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podgląd lokalny — bez logowania</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#3a4150; --soft:#8b93a1; --teal:#5f9e94; --paper:#f7f7f5; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; padding: 28px 18px 48px;
+    background: var(--paper); color: var(--ink);
+    font-family: Manrope, system-ui, sans-serif;
+  }
+  .wrap { max-width: 420px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; color: var(--teal); }
+  .sub { margin: 0 0 24px; color: var(--soft); font-size: 15px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: #fff; border: 1px solid #e4e6ea; border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 12px;
+  }
+  a.card strong { display: block; font-size: 17px; margin-bottom: 4px; }
+  a.card span { color: var(--soft); font-size: 14px; }
+  .note {
+    margin-top: 20px; font-size: 13px; color: var(--soft);
+    padding: 12px 14px; background: #eef5f3; border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Podgląd lokalny</h1>
+    <p class="sub">Bez Google, bez konta. Przykładowe dane — nic nie zapisuje się w bazie.</p>
+
+    <a class="card" href="/demo/runda3-review.html">
+      <strong>Runda 3 — wszystko do sprawdzenia</strong>
+      <span>Tablica, checkboxy, nav A/B/C, kolory, WA, odśwież</span>
+    </a>
+    <a class="card" href="/demo/runda2.html">
+      <strong>Panel (ekrany)</strong>
+      <span>Start, nowe ogłoszenie, gotowe — jak w apce</span>
+    </a>
+    <a class="card" href="/demo/runda2.html?s=new">
+      <strong>Kreator + podgląd plakatu</strong>
+      <span>Tu widać wyśrodkowany tekst na płótnie</span>
+    </a>
+    <a class="card" href="/demo/poster-center.html">
+      <strong>Trzy plakaty obok siebie</strong>
+      <span>Krótki / długi tekst / wizytówka</span>
+    </a>
+    <a class="card" href="/demo/tablica.html">
+      <strong>Tablica klientki (makieta)</strong>
+      <span>Statyczny wygląd strony publicznej</span>
+    </a>
+
+    <p class="note">
+      Prawdziwy <code>/panel</code> nadal wymaga logowania — tak ma zostać.
+      Deploy na produkcję dopiero gdy powiesz.
+    </p>
+  </div>
+</body>
+</html>

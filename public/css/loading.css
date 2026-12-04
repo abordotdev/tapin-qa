@@ -1,0 +1,10 @@
+/* The same recessed track and blue-to-mint fill as the statistics charts. */
+.app-loading { min-height: 58vh; display: grid; align-content: center; justify-items: center; gap: 24px; padding: 32px 24px; }
+.app-loading img { width: 64px; height: 64px; }
+.loading-track { width: min(230px, 75vw); height: 20px; padding: 3px; overflow: hidden; border: 1px solid #ffffff90; border-radius: 999px; background: #e8e9ec; box-shadow: inset 3px 4px 6px #bbc6d3, inset -3px -3px 6px #fff; }
+.loading-fill { display: block; height: 100%; width: 40%; border-radius: inherit; background: linear-gradient(90deg, #729eb9, #8fc8cb); box-shadow: inset 0 1px 1px #e2f7fa; animation: loading-slide 1.4s ease-in-out infinite alternate; }
+.loading-label { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.load-error { padding: 32px 24px; text-align: center; }
+.load-error button { min-height: 44px; margin-top: 16px; padding: 10px 24px; border: 1px solid #fff; border-radius: 24px; background: #e8e9ec; color: #424c5b; font: inherit; cursor: pointer; }
+@keyframes loading-slide { from { transform: translateX(0); } to { transform: translateX(150%); } }
+@media (prefers-reduced-motion: reduce) { .loading-fill { animation: none; width: 100%; } }

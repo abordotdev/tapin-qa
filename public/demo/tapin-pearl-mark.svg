@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tap In">
+  <defs>
+    <linearGradient id="pearl" x2="1" y2="1"><stop stop-color="#f5f7fa"/><stop offset="1" stop-color="#d5dfe7"/></linearGradient>
+    <linearGradient id="ink" x2="1" y2="1"><stop stop-color="#4f7389"/><stop offset="1" stop-color="#77aaa9"/></linearGradient>
+  </defs>
+  <rect x="5" y="5" width="502" height="502" rx="158" fill="url(#pearl)" stroke="#ffffff" stroke-width="8"/>
+  <rect x="22" y="22" width="468" height="468" rx="142" fill="none" stroke="#c4d3df" stroke-opacity=".55" stroke-width="3"/>
+  <g transform="translate(-7 14)" fill="none" stroke="url(#ink)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M173 190v-25a58 58 0 0 1 116 0v25"/>
+    <path d="M235 377l-76-83c-24-27 7-53 27-32l23 24V169a22 22 0 0 1 44 0v104-37a21 21 0 0 1 42 0v42-25a21 21 0 0 1 42 0v32-14a20 20 0 0 1 40 0v76"/>
+  </g>
+</svg>

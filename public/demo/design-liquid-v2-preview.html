@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pl" data-theme="atelier"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+  <title>Tap In — szary błękit, strona startowa</title>
+  <link rel="stylesheet" href="/css/app.css?v=r4"><link rel="stylesheet" href="/css/panel.css?v=r4">
+  <link id="palette-style" rel="stylesheet" href="/demo/design-liquid-v2.css">
+</head><body class="panel"><div class="app" id="app"><p>Wczytuję lokalny podgląd…</p></div><script type="module" src="/demo/design-preview.js"></script><script>
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ document.addEventListener('pointermove', event => {
+  if(event.pointerType!=='mouse')return;
+  const button=event.target.closest('.atelier-overview .btn.main, .tile .btn.tile-cta');
+  if(!button)return;
+  const rect=button.getBoundingClientRect();
+  button.style.setProperty('--shine-x', Math.round((event.clientX-rect.left)/rect.width*100)+'%');
+ });
+}
+</script></body></html>

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Panel Ani - makieta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16241C;
+    --ink-soft:#4A5B51;
+    --paper:#F1F3EE;
+    --card:#FFFFFF;
+    --line:#DDE2D8;
+    --green:#14603A;
+    --piasek:#E6DAC5;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:36px;background:#4A544C;
+    font-family:Manrope,sans-serif;
+    display:flex;gap:32px;justify-content:center;align-items:flex-start;
+  }
+  .ekran{
+    width:390px;background:var(--paper);color:var(--ink);
+    border-radius:22px;overflow:hidden;
+    display:flex;flex-direction:column;min-height:720px;
+  }
+  .tytul-ekranu{
+    background:#22201C;color:#F7F2E8;
+    font-size:13px;font-weight:700;padding:7px 14px;
+  }
+  .pasek{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 18px 12px;
+  }
+  .pasek .wstecz{font-size:15px;font-weight:700;color:var(--green)}
+  .pasek .konto{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--piasek);color:var(--green);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;
+  }
+  .tresc{padding:0 18px 22px;flex:1;display:flex;flex-direction:column}
+  h1{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0 0 4px}
+  .pod{color:var(--ink-soft);font-size:14px;margin:0 0 18px}
+
+  .karta{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:15px 16px;margin-bottom:12px;
+  }
+  .karta h2{font-size:17px;font-weight:800;margin:0 0 3px}
+  .karta .meta{font-size:13px;color:var(--ink-soft);margin:0}
+  .znacznik{
+    display:inline-block;font-size:12px;font-weight:800;
+    background:var(--piasek);color:var(--green);
+    padding:3px 9px;border-radius:999px;margin-bottom:8px;
+  }
+  .znacznik.zywy{background:#E4EFE7}
+
+  label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}
+  input,textarea{
+    width:100%;font:inherit;font-size:15px;
+    padding:11px 12px;border:1px solid var(--line);border-radius:10px;
+    background:var(--card);color:var(--ink);
+  }
+  textarea{min-height:96px;resize:none}
+  .linia-linku{
+    display:flex;align-items:center;gap:8px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:11px 12px;font-size:14px;font-weight:700;
+    color:var(--green);
+  }
+  .linia-linku .kopiuj{margin-left:auto;font-size:13px;color:var(--ink-soft)}
+
+  .przyciski{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:9px}
+  button{
+    font:inherit;font-size:16px;font-weight:800;
+    padding:14px;border-radius:11px;border:1px solid var(--green);cursor:pointer;
+  }
+  .glowny{background:var(--green);color:#fff}
+  .drugi{background:transparent;color:var(--green)}
+  .trzeci{background:transparent;color:var(--ink-soft);border-color:var(--line)}
+
+  .lista-osob{margin:0;padding:0;list-style:none}
+  .lista-osob li{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;
+  }
+  .lista-osob .imie{font-weight:700}
+  .lista-osob .czas{font-size:13px;color:var(--ink-soft)}
+  .lista-osob li.nie .imie{color:var(--ink-soft);font-weight:500}
+  .podsumowanie{
+    display:flex;gap:10px;margin:0 0 6px;
+  }
+  .licz{
+    flex:1;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;
+  }
+  .licz .duzo{font-size:26px;font-weight:800;margin:0;letter-spacing:-.02em}
+  .licz .co{font-size:13px;color:var(--ink-soft);margin:0}
+
+  /* wybor szablonu */
+  .szablony{display:flex;gap:10px;margin-top:6px}
+  .mini{
+    flex:1;border-radius:9px;overflow:hidden;
+    border:2px solid transparent;background:var(--card);
+    display:flex;flex-direction:column;
+  }
+  .mini.wybrany{border-color:var(--green)}
+  .mini .plansza{height:70px;padding:7px;display:flex;flex-direction:column;gap:4px}
+  .mini .belka{height:5px;border-radius:2px}
+  .mini .nazwa{
+    font-size:11px;font-weight:700;text-align:center;
+    padding:5px 2px;color:var(--ink-soft);
+  }
+  .mini.wybrany .nazwa{color:var(--green)}
+
+  .m-jasny .plansza{background:#F7F2E8}
+  .m-jasny .belka{background:#1E3A2B}
+  .m-jasny .belka.mala{background:#A8B99E;width:60%}
+  .m-jasny .kolko{width:16px;height:16px;border-radius:50%;background:#E6DAC5;margin-top:auto}
+
+  .m-ciemny .plansza{background:#1E3A2B}
+  .m-ciemny .belka{background:#F7F2E8}
+  .m-ciemny .belka.mala{background:#A8B99E;width:60%}
+  .m-ciemny .kolko{width:16px;height:16px;border-radius:50%;background:#C9A227;margin-top:auto}
+
+  .m-foto .plansza{background:#F7F2E8;padding:0}
+  .m-foto .obraz{height:34px;background:linear-gradient(150deg,#D4D8C9,#63775F)}
+  .m-foto .dolna{padding:7px;display:flex;flex-direction:column;gap:4px}
+  .m-foto .belka{background:#1E3A2B}
+  .m-foto .belka.mala{background:#A8B99E;width:60%}
+
+  .m-grafik .plansza{background:#1E3A2B;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .m-grafik i{background:#3D5C46;border-radius:3px;display:block}
+  .m-grafik i.jasny{background:#E6DAC5}
+
+  .m-plik .plansza{
+    background:var(--paper);border:2px dashed var(--line);border-radius:7px;
+    align-items:center;justify-content:center;
+  }
+  .m-plik .plus{font-size:26px;font-weight:700;color:var(--ink-soft);line-height:1}
+
+  .wgrane{margin:10px 0 0;padding:0;list-style:none}
+  .wgrane li{
+    display:flex;align-items:center;gap:9px;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;margin-bottom:8px;font-size:14px;
+  }
+  .wgrane .plamka{width:22px;height:22px;border-radius:5px;flex:0 0 22px}
+  .wgrane .nazwa-pliku{font-weight:700}
+  .wgrane .usun{margin-left:auto;color:var(--ink-soft);font-size:13px}
+
+  .kolory{display:flex;gap:9px;margin-top:8px}
+  .kolor{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid transparent;
+  }
+  .kolor.wybrany{border-color:var(--ink);outline:2px solid var(--paper);outline-offset:-5px}
+  .k-zielen{background:#1E3A2B}
+  .k-piasek{background:#E6DAC5}
+  .k-glina{background:#9A5B3F}
+  .k-granat{background:#123B5E}
+  .k-slonce{background:#C9A227}
+
+  .duzy-podglad{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:14px;margin-top:12px;
+  }
+  .duzy-podglad .plansza{
+    height:190px;border-radius:10px;padding:14px;
+    display:flex;flex-direction:column;gap:8px;
+    background:#F7F2E8;
+  }
+  .duzy-podglad .t{font-size:19px;font-weight:800;color:#1E3A2B;margin:0;line-height:1.1}
+  .duzy-podglad .k{font-size:12px;font-weight:700;color:#3D5C46;margin:0}
+  .duzy-podglad .c{
+    margin-top:auto;width:52px;height:52px;border-radius:50%;
+    background:#1E3A2B;color:#F7F2E8;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;
+  }
+</style>
+</head>
+<body>
+
+  <!-- EKRAN 1 -->
+  <div class="ekran">
+    <div class="tytul-ekranu">1 - ekran startowy</div>
+    <div class="pasek">
+      <span></span>
+      <span class="konto">A</span>
+    </div>
+    <div class="tresc">
+      <h1>Studio Ani</h1>
+      <p class="pod">tapin.app/studio-ani</p>
+
+      <div class="karta">
+        <span class="znacznik">Tablica</span>
+        <h2>Co u nas teraz</h2>
+        <p class="meta">Zmieniona wczoraj &middot; 34 wej&#347;cia w tym tygodniu</p>
+      </div>
+
+      <div class="karta">
+        <span class="znacznik zywy">Zapisy otwarte</span>
+        <h2>Warsztat oddechu</h2>
+        <p class="meta">Sobota 11:00 &middot; 7 os&#243;b idzie</p>
+      </div>
+
+      <div class="karta">
+        <h2>Przerwa &#347;wi&#261;teczna</h2>
+        <p class="meta">Wys&#322;ane 3 grudnia</p>
+      </div>
+
+      <div class="karta">
+        <h2>Odwo&#322;ane zaj&#281;cia w &#347;rod&#281;</h2>
+        <p class="meta">Wys&#322;ane 18 listopada</p>
+      </div>
+
+      <div class="przyciski">
+        <button class="glowny">Nowe og&#322;oszenie</button>
+        <button class="drugi">U&#380;yj czego&#347; wcze&#347;niejszego</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EKRAN 2 -->
+  <div class="ekran">
+    <div class="tytul-ekranu">2 - nowe og&#322;oszenie</div>
+    <div class="pasek">
+      <span class="wstecz">&larr; Wstecz</span>
+      <span class="konto">A</span>
+    </div>
+    <div class="tresc">
+      <h1>Nowe og&#322;oszenie</h1>
+      <p class="pod">Wype&#322;nij pola. Plakat zrobi si&#281; sam.</p>
+
+      <label for="t">Tytu&#322;</label>
+      <input id="t" value="Warsztat oddechu">
+
+      <label for="k">Kiedy</label>
+      <input id="k" value="Sobota 11:00 &middot; 90 minut">
+
+      <label for="o">Co w &#347;rodku</label>
+      <textarea id="o">praca z przepon&#261;
+mniej sztywno&#347;ci w &#380;ebrach
+mata i sprz&#281;t na miejscu</textarea>
+
+      <label for="c">Cena</label>
+      <input id="c" value="80 z&#322;">
+
+      <label for="z">Zapisy do</label>
+      <input id="z" value="czwartku">
+
+      <label>Wygl&#261;d</label>
+      <div class="szablony">
+        <div class="mini m-jasny wybrany">
+          <div class="plansza">
+            <span class="belka"></span>
+            <span class="belka mala"></span>
+            <span class="kolko"></span>
+          </div>
+          <span class="nazwa">Jasny</span>
+        </div>
+        <div class="mini m-ciemny">
+          <div class="plansza">
+            <span class="belka"></span>
+            <span class="belka mala"></span>
+            <span class="kolko"></span>
+          </div>
+          <span class="nazwa">Ciemny</span>
+        </div>
+        <div class="mini m-foto">
+          <div class="plansza">
+            <span class="obraz"></span>
+            <span class="dolna">
+              <span class="belka"></span>
+              <span class="belka mala"></span>
+            </span>
+          </div>
+          <span class="nazwa">Ze zdj&#281;ciem</span>
+        </div>
+      </div>
+
+      <div class="przyciski">
+        <button class="glowny">Zapisz i zr&#243;b link</button>
+        <button class="trzeci">Podgl&#261;d</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EKRAN 4 -->
+  <div class="ekran">
+    <div class="tytul-ekranu">4 - wyb&#243;r wygl&#261;du</div>
+    <div class="pasek">
+      <span class="wstecz">&larr; Wstecz</span>
+      <span class="konto">A</span>
+    </div>
+    <div class="tresc">
+      <h1>Wygl&#261;d plakatu</h1>
+      <p class="pod">Tre&#347;&#263; zostaje ta sama. Zmienia si&#281; tylko oprawa.</p>
+
+      <label>Uk&#322;ad</label>
+      <div class="szablony">
+        <div class="mini m-jasny wybrany">
+          <div class="plansza">
+            <span class="belka"></span>
+            <span class="belka mala"></span>
+            <span class="kolko"></span>
+          </div>
+          <span class="nazwa">Jasny</span>
+        </div>
+        <div class="mini m-ciemny">
+          <div class="plansza">
+            <span class="belka"></span>
+            <span class="belka mala"></span>
+            <span class="kolko"></span>
+          </div>
+          <span class="nazwa">Ciemny</span>
+        </div>
+        <div class="mini m-foto">
+          <div class="plansza">
+            <span class="obraz"></span>
+            <span class="dolna">
+              <span class="belka"></span>
+              <span class="belka mala"></span>
+            </span>
+          </div>
+          <span class="nazwa">Ze zdj&#281;ciem</span>
+        </div>
+        <div class="mini m-grafik">
+          <div class="plansza">
+            <i></i><i></i><i class="jasny"></i><i></i>
+          </div>
+          <span class="nazwa">Grafik</span>
+        </div>
+        <div class="mini m-plik">
+          <div class="plansza"><span class="plus">+</span></div>
+          <span class="nazwa">Z pliku</span>
+        </div>
+      </div>
+
+      <ul class="wgrane">
+        <li>
+          <span class="plamka" style="background:#9A5B3F"></span>
+          <span class="nazwa-pliku">jesien-2026</span>
+          <span class="usun">Usu&#324;</span>
+        </li>
+      </ul>
+
+      <label>Kolor</label>
+      <div class="kolory">
+        <span class="kolor k-zielen wybrany"></span>
+        <span class="kolor k-piasek"></span>
+        <span class="kolor k-glina"></span>
+        <span class="kolor k-granat"></span>
+        <span class="kolor k-slonce"></span>
+      </div>
+
+      <div class="duzy-podglad">
+        <div class="plansza">
+          <p class="k">Studio Ani</p>
+          <p class="t">Warsztat<br>oddechu</p>
+          <p class="k">Sobota 11:00 &middot; zapisy do czwartku</p>
+          <div class="c">80 z&#322;</div>
+        </div>
+      </div>
+
+      <div class="przyciski">
+        <button class="glowny">U&#380;yj tego wygl&#261;du</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EKRAN 3 -->
+  <div class="ekran">
+    <div class="tytul-ekranu">3 - og&#322;oszenie gotowe</div>
+    <div class="pasek">
+      <span class="wstecz">&larr; Wstecz</span>
+      <span class="konto">A</span>
+    </div>
+    <div class="tresc">
+      <h1>Warsztat oddechu</h1>
+      <p class="pod">Sobota 11:00 &middot; zapisy do czwartku</p>
+
+      <div class="linia-linku">
+        tapin.app/studio-ani/warsztat
+        <span class="kopiuj">Kopiuj</span>
+      </div>
+
+      <div class="przyciski" style="margin-top:14px;padding-top:0">
+        <button class="glowny">Wy&#347;lij na WhatsApp</button>
+        <button class="drugi">Zr&#243;b obrazek</button>
+      </div>
+
+      <label style="margin-top:24px">Kto idzie</label>
+      <div class="podsumowanie">
+        <div class="licz"><p class="duzo">7</p><p class="co">idzie</p></div>
+        <div class="licz"><p class="duzo">2</p><p class="co">nie tym razem</p></div>
+      </div>
+
+      <ul class="lista-osob">
+        <li><span class="imie">Kasia</span><span class="czas">wt 19:12</span></li>
+        <li><span class="imie">Marta</span><span class="czas">wt 19:40</span></li>
+        <li><span class="imie">Ola</span><span class="czas">&#347;r 08:03</span></li>
+        <li><span class="imie">Basia</span><span class="czas">&#347;r 10:55</span></li>
+        <li class="nie"><span class="imie">Zuza &mdash; nie tym razem</span><span class="czas">&#347;r 12:20</span></li>
+      </ul>
+    </div>
+  </div>
+
+</body>
+</html>

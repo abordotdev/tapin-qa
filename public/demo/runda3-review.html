@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runda 3 — mockupy do sprawdzenia</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #3a4150;
+    --soft: #8b93a1;
+    --teal: #5f9e94;
+    --paper: #f7f7f5;
+    --line: #e4e6ea;
+    --mint: #6bb3a8;
+    --denim: #5b7c99;
+    --lilac: #8b7a9e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #dde1e6;
+    color: var(--ink);
+    font-family: Manrope, system-ui, sans-serif;
+    line-height: 1.45;
+  }
+  .page { max-width: 1180px; margin: 0 auto; padding: 28px 16px 80px; }
+  h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.03em; }
+  .lead { margin: 0 0 20px; color: #5c6570; max-width: 42rem; }
+  .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .toc a {
+    text-decoration: none; color: var(--teal); background: #fff;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+  }
+  section { margin-bottom: 52px; }
+  section > h2 { margin: 0 0 4px; font-size: 20px; }
+  section > .sub { margin: 0 0 16px; color: #5c6570; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+
+  .phone {
+    width: 320px; max-width: 100%;
+    background: var(--paper);
+    border: 1px solid #c5cad1;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(40,50,60,.12);
+    position: relative;
+  }
+  .bar {
+    height: 24px; background: #fff; border-bottom: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 10px; color: var(--soft);
+  }
+  .wrap { padding: 14px; }
+  .label {
+    margin: 0 0 8px; font-size: 10px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--soft);
+  }
+  .studio { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .mark {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--teal); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 12px;
+  }
+  .studio h3 { margin: 0; font-size: 17px; color: var(--teal); }
+  .studio p { margin: 0; font-size: 11px; color: var(--soft); }
+
+  .card {
+    border: 1px solid var(--line); border-radius: 14px;
+    background: #fff; overflow: hidden; margin-bottom: 10px;
+  }
+
+  /* Board announcement = poster face (art + soft gradient), plain page behind */
+  .poster-card {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .poster-face {
+    aspect-ratio: 4/5;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    color: #2A2420;
+  }
+  .poster-face.night { color: #F4EDE4; }
+  .poster-face::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.55));
+    pointer-events: none;
+  }
+  .poster-face.night::before {
+    background: linear-gradient(180deg, rgba(10,20,30,.25), rgba(10,20,30,.55));
+  }
+  .poster-face > * { position: relative; z-index: 1; }
+  .poster-face .brand {
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .poster-face h4 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .poster-face .when { margin: 6px 0 0; font-size: 13px; opacity: .85; }
+  .price-dot {
+    align-self: center;
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #5F9E94; color: #fff;
+    display: grid; place-items: center;
+    font-size: 13px; font-weight: 800;
+    margin-top: 6px;
+  }
+  .poster-face.plants {
+    background-image: url("/art/art-plants.png");
+    background-color: #F6F0E6;
+  }
+  .poster-face.night {
+    background-image: url("/art/art-night.png");
+    background-color: #1A2836;
+  }
+  .poster-face.mat {
+    background-image: url("/art/art-mat.png");
+    background-color: #F3E8E1;
+  }
+  .signup {
+    margin-top: 10px; padding: 12px;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  }
+  .signup p { margin: 0 0 8px; font-size: 13px; color: var(--soft); }
+  .divider { height: 1px; background: var(--line); margin: 16px 0; }
+  .note-sm { margin: 8px 0 0; font-size: 12px; color: var(--soft); }
+
+  .poster {
+    aspect-ratio: 4/5;
+    padding: 36px 16px 72px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 8px; position: relative;
+    background-color: #f6f0e6;
+    background-size: cover;
+    background-position: center;
+  }
+  .poster::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.55));
+    pointer-events: none;
+  }
+  .poster.night { background-color: #1a2836; color: #f4ede4; }
+  .poster.night::before {
+    background: linear-gradient(180deg, rgba(10,20,30,.25), rgba(10,20,30,.55));
+  }
+  .poster.mat { background-color: #f3e8e1; }
+  .poster.plants-art { background-image: url("/art/art-plants.png"); }
+  .poster.night-art { background-image: url("/art/art-night.png"); }
+  .poster.mat-art { background-image: url("/art/art-mat.png"); }
+
+  .poster > * { position: relative; z-index: 1; }
+  .poster .brand { font-size: 11px; font-weight: 700; color: #8a6a58; margin-top: 28px; letter-spacing: .06em; }
+  .poster.night .brand { color: #c9a66b; }
+  .poster h4 {
+    margin: 14px 0 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em;
+    max-width: 90%;
+  }
+  .poster .meta { font-size: 12px; color: #6b5a50; }
+  .poster.night .meta { color: #c9a66b; }
+  .price {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center; align-content: center;
+    color: #fff; font-size: 10px; font-weight: 800; line-height: 1.1;
+    text-align: center;
+  }
+  .price small { display: block; font-size: 8px; font-weight: 700; opacity: .9; }
+  .c-mint { background: var(--mint); }
+  .c-denim { background: var(--denim); }
+  .c-lilac { background: var(--lilac); }
+  .c-teal { background: var(--teal); }
+  .c-slate { background: #4b5563; }
+
+  .signup { padding: 10px 12px; border-top: 1px solid var(--line); }
+  .signup p { margin: 0 0 8px; font-size: 12px; color: var(--soft); }
+  .btn {
+    display: block; width: 100%; border: 0; border-radius: 999px;
+    padding: 11px; font: inherit; font-weight: 700; margin-top: 6px;
+  }
+  .btn.main { background: var(--teal); color: #fff; }
+  .btn.second { background: #eef1f4; color: var(--ink); }
+  .btn.ghost { background: transparent; color: var(--teal); border: 1px solid var(--line); }
+
+  .top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 0 12px;
+  }
+  .ico {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid var(--line); background: #fff;
+    display: grid; place-items: center; font-size: 15px; font-weight: 800;
+    color: var(--ink);
+  }
+  .ico.soft { color: var(--soft); }
+
+  .dash-card {
+    border: 1px solid var(--line); border-radius: 14px; background: #fff;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .dash-card .tag {
+    display: inline-block; font-size: 10px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink); background: #eef1f4;
+    padding: 3px 8px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .dash-card .tag.live {
+    color: var(--teal); background: #eef5f3;
+  }
+  .dash-card .tag.always {
+    color: #5b7c99; background: #eef2f6;
+  }
+  .dash-card.muted { opacity: 0.92; background: #fafafa; }
+  .stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .stat {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 8px; text-align: center;
+  }
+  .stat strong { display: block; font-size: 18px; font-weight: 800; color: var(--teal); }
+  .stat span { font-size: 10px; color: var(--soft); line-height: 1.2; }
+  .dash-card h4 { margin: 0 0 4px; font-size: 16px; }
+  .dash-card p { margin: 0; font-size: 12px; color: var(--soft); }
+  .dash-card .row-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 8px; font-size: 12px; color: var(--soft);
+  }
+  .dash-card .row-meta .linkish { color: var(--teal); font-weight: 700; }
+  .card-actions { margin-top: 10px; }
+  .btn.mini {
+    display: inline-block; width: auto;
+    padding: 8px 14px; font-size: 13px;
+    background: #eef5f3; color: var(--teal);
+  }
+
+  .fab {
+    position: absolute; right: 16px; bottom: 72px;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--teal); color: #fff; border: 0;
+    font-size: 28px; font-weight: 400; line-height: 1;
+    box-shadow: 0 8px 20px rgba(95,158,148,.4);
+  }
+  .fab.center {
+    left: 50%; right: auto; bottom: 28px;
+    transform: translateX(-50%);
+    width: 58px; height: 58px;
+    border: 4px solid var(--paper);
+    box-shadow: 0 6px 16px rgba(95,158,148,.35);
+    z-index: 3;
+  }
+
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line);
+    background: #fff;
+    padding: 6px 8px 10px;
+  }
+  .bottom-nav button {
+    border: 0;
+    background: transparent;
+    padding: 8px 4px 4px;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--soft);
+    display: grid;
+    gap: 2px;
+    justify-items: center;
+  }
+  .bottom-nav button.on { color: var(--teal); }
+  .bottom-nav .nav-ico {
+    width: 28px; height: 28px; border-radius: 8px;
+    display: grid; place-items: center;
+    font-size: 16px; font-weight: 800;
+  }
+  .bottom-nav button.on .nav-ico {
+    background: #eef5f3;
+  }
+
+  /* polished "more" screen — full page, not a limp sheet */
+  .more-screen h3 {
+    margin: 4px 0 14px; font-size: 22px; letter-spacing: -0.02em;
+  }
+  .more-list {
+    display: grid; gap: 8px;
+  }
+  .more-item {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; text-align: left;
+    border: 1px solid var(--line); background: #fff;
+    border-radius: 14px; padding: 14px 14px;
+    font: inherit;
+  }
+  .more-item .mi {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: #eef5f3; color: var(--teal);
+    display: grid; place-items: center; font-weight: 800; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .more-item strong { display: block; font-size: 15px; }
+  .more-item span { font-size: 12px; color: var(--soft); }
+
+  .caption {
+    width: 320px; max-width: 100%;
+    font-size: 12px; color: #5c6570; margin-top: 6px;
+  }
+  .note { margin: 6px 0 0; font-size: 11px; color: var(--soft); }
+
+  .checks { display: grid; gap: 8px; margin: 12px 0; }
+  .check {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  }
+  .check strong { display: block; font-size: 14px; }
+  .check span { font-size: 12px; color: var(--soft); }
+
+  .toast {
+    margin: 40px 8px 16px; padding: 18px 16px; background: #fff;
+    border: 1px solid var(--line); border-radius: 16px; text-align: center;
+  }
+  .toast h4 { margin: 0 0 6px; font-size: 17px; }
+  .toast p { margin: 0 0 14px; font-size: 13px; color: var(--soft); }
+
+  .modal-bg {
+    background: rgba(30,40,50,.45); padding: 48px 14px 14px; min-height: 420px;
+  }
+  .modal { background: #fff; border-radius: 16px; padding: 18px 16px; }
+  .modal h4 { margin: 0 0 8px; font-size: 17px; }
+  .modal p { margin: 0 0 14px; font-size: 13px; color: var(--soft); }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .swatch {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line);
+  }
+  .banner {
+    background: #eef5f3; color: var(--teal); font-size: 12px; font-weight: 600;
+    padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .banner button {
+    border: 0; background: var(--teal); color: #fff;
+    border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 11px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>Runda 3 — do sprawdzenia (v2)</h1>
+    <p class="lead">
+      Start = dashboard (wizytówka + ogłoszenie). Nowe = plus. Reszta schowana.
+      Tła tablicy z art + jaśniej/ciemniej jak na plakatach.
+    </p>
+    <nav class="toc">
+      <a href="#start">Start / dashboard</a>
+      <a href="#tablica">Tablica publiczna</a>
+      <a href="#panel">Publikacja</a>
+      <a href="#kolory">Kolory</a>
+      <a href="#inne">Odśwież / WA</a>
+    </nav>
+
+    <!-- START DASHBOARD -->
+    <section id="start">
+      <h2>1. Start panelu — dashboard</h2>
+      <p class="sub">
+        Flagi: „Na tablicy” tylko gdy checkbox zaznaczony. Historia w „Więcej”.
+        Nawigacja: <strong>dolne menu</strong> (bez rozwijanej listy).
+      </p>
+      <div class="row">
+        <div>
+          <div class="phone" style="min-height:580px;display:flex;flex-direction:column">
+            <div class="bar">Panel · start + dolne menu</div>
+            <div class="wrap" style="flex:1;padding-bottom:8px">
+              <div class="studio" style="margin-bottom:12px">
+                <div class="mark">P</div>
+                <div><h3>Pilates</h3><p>tapin.app/pilates</p></div>
+              </div>
+
+              <div class="stats">
+                <div class="stat"><strong>128</strong><span>wejść łącznie</span></div>
+                <div class="stat"><strong>12</strong><span>w tym tygodniu</span></div>
+                <div class="stat"><strong>3</strong><span>idą na warsztaty</span></div>
+              </div>
+
+              <p class="label">Na tablicy teraz</p>
+              <div class="dash-card">
+                <span class="tag live">Na tablicy</span>
+                <h4>Warsztaty weekend</h4>
+                <p>Sobota 10:00 · 120 zł · 3 idą</p>
+                <div class="row-meta"><span>do 12.09</span><span class="linkish">Otwórz</span></div>
+              </div>
+              <div class="dash-card">
+                <span class="tag live">Na tablicy</span>
+                <h4>Co u nas teraz</h4>
+                <p>Wizytówka · 80 zł · bez „Idę”</p>
+                <div class="card-actions">
+                  <button class="btn mini" type="button" disabled>Edytuj wizytówkę</button>
+                </div>
+              </div>
+
+              <button class="btn main" type="button" disabled style="margin-top:8px">＋ Dodaj ogłoszenie</button>
+              <p class="note">Albo ten sam skrót: dolne menu → <strong>Nowe</strong>.</p>
+            </div>
+            <nav class="bottom-nav" aria-label="Główne">
+              <button class="on" type="button"><span class="nav-ico">⌂</span>Start</button>
+              <button type="button"><span class="nav-ico">＋</span>Nowe</button>
+              <button type="button"><span class="nav-ico">···</span>Więcej</button>
+            </nav>
+          </div>
+          <p class="caption">Start: <strong>Edytuj wizytówkę</strong> na kafelku · <strong>Dodaj ogłoszenie</strong> przycisk + dolne „Nowe”</p>
+        </div>
+
+        <div>
+          <div class="phone" style="min-height:580px;display:flex;flex-direction:column">
+            <div class="bar">Ekran „Więcej” (zamiast brzydkiej listy)</div>
+            <div class="wrap more-screen" style="flex:1">
+              <div class="top">
+                <button class="ico soft" type="button" disabled>←</button>
+                <strong style="font-size:15px">Więcej</strong>
+                <span style="width:36px"></span>
+              </div>
+              <h3>Pilates</h3>
+              <div class="more-list">
+                <button class="more-item" type="button" disabled>
+                  <span class="mi">W</span>
+                  <div><strong>Wizytówka</strong><span>Tekst i plakat backupu</span></div>
+                </button>
+                <button class="more-item" type="button" disabled>
+                  <span class="mi">H</span>
+                  <div><strong>Historia</strong><span>Archiwum i szkice</span></div>
+                </button>
+                <button class="more-item" type="button" disabled>
+                  <span class="mi">↻</span>
+                  <div><strong>Użyj wcześniejszego</strong><span>Skopiuj treść do nowego</span></div>
+                </button>
+                <button class="more-item" type="button" disabled>
+                  <span class="mi">↗</span>
+                  <div><strong>Wejścia</strong><span>Wykres i liczby</span></div>
+                </button>
+                <button class="more-item" type="button" disabled>
+                  <span class="mi">P</span>
+                  <div><strong>Konto</strong><span>Logo, nazwa, wyloguj</span></div>
+                </button>
+              </div>
+            </div>
+            <nav class="bottom-nav" aria-label="Główne">
+              <button type="button"><span class="nav-ico">⌂</span>Start</button>
+              <button type="button"><span class="nav-ico">＋</span>Nowe</button>
+              <button class="on" type="button"><span class="nav-ico">···</span>Więcej</button>
+            </nav>
+          </div>
+          <p class="caption">Więcej = osobny ekran z kafelkami</p>
+        </div>
+
+        <div>
+          <div class="phone">
+            <div class="bar">Wizytówka odznaczona</div>
+            <div class="wrap">
+              <p class="label">Na tablicy teraz</p>
+              <div class="dash-card">
+                <span class="tag live">Na tablicy</span>
+                <h4>Warsztaty weekend</h4>
+                <p>tylko ogłoszenie</p>
+              </div>
+              <div class="dash-card muted">
+                <span class="tag">Niewidoczna</span>
+                <h4>Co u nas teraz</h4>
+                <p>Checkbox wyłączony — nie ma na /pilates</p>
+              </div>
+            </div>
+          </div>
+          <p class="caption">Wizytówka ≠ zawsze</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD — same as board-flow-four: art+gradient IN the card, plain page behind -->
+    <section id="tablica">
+      <h2>2. Tablica — tła szablonów w ogłoszeniu</h2>
+      <p class="sub">
+        Zwykła strona. W karcie: art + jaśniej/ciemniej. Za kartą: nic.
+      </p>
+
+      <div class="row">
+        <div>
+          <div class="phone">
+            <div class="bar">tapin.app/pilates</div>
+            <div class="wrap">
+              <div class="studio">
+                <div class="mark">P</div>
+                <div><h3>Pilates</h3><p>tapin.app/pilates</p></div>
+              </div>
+
+              <p class="label">Ogłoszenie · zapisy</p>
+              <div class="poster-card">
+                <div class="poster-face plants">
+                  <div class="brand">Pilates</div>
+                  <div>
+                    <h4>Warsztaty weekend</h4>
+                    <p class="when">Sobota 14.09 · 10:00–12:00</p>
+                  </div>
+                  <div class="price-dot">120 zł</div>
+                </div>
+              </div>
+              <div class="signup">
+                <p>3 osoby idą</p>
+                <button class="btn main" type="button" disabled>Idę</button>
+                <button class="btn second" type="button" disabled>Nie tym razem</button>
+              </div>
+
+              <div class="divider"></div>
+
+              <p class="label">Wizytówka · bez zapisów</p>
+              <div class="poster-card">
+                <div class="poster-face mat">
+                  <div class="brand">Pilates</div>
+                  <div>
+                    <h4>Co u nas teraz</h4>
+                    <p class="when">Zajęcia w tygodniu</p>
+                  </div>
+                  <div class="price-dot">80 zł</div>
+                </div>
+              </div>
+              <p class="note-sm">Bez „Idę” — tylko informacja.</p>
+            </div>
+          </div>
+          <p class="caption">Oba · Rośliny + Na macie</p>
+        </div>
+
+        <div>
+          <div class="phone">
+            <div class="bar">tylko ogłoszenie</div>
+            <div class="wrap">
+              <div class="studio">
+                <div class="mark">P</div>
+                <div><h3>Pilates</h3><p>tapin.app/pilates</p></div>
+              </div>
+              <p class="label">Ogłoszenie</p>
+              <div class="poster-card">
+                <div class="poster-face night">
+                  <div class="brand">Pilates</div>
+                  <div>
+                    <h4>Wieczorne flow</h4>
+                    <p class="when">Czwartek 19:00 · 60 min</p>
+                  </div>
+                  <div class="price-dot">90 zł</div>
+                </div>
+              </div>
+              <div class="signup">
+                <p>1 osoba idzie</p>
+                <button class="btn main" type="button" disabled>Idę</button>
+              </div>
+            </div>
+          </div>
+          <p class="caption">Wieczór</p>
+        </div>
+
+        <div>
+          <div class="phone">
+            <div class="bar">tylko wizytówka</div>
+            <div class="wrap">
+              <div class="studio">
+                <div class="mark">P</div>
+                <div><h3>Pilates</h3><p>tapin.app/pilates</p></div>
+              </div>
+              <p class="label">Wizytówka</p>
+              <div class="poster-card">
+                <div class="poster-face plants">
+                  <div class="brand">Pilates</div>
+                  <div>
+                    <h4>Co u nas teraz</h4>
+                    <p class="when">Zapisy u nas</p>
+                  </div>
+                  <div class="price-dot">80 zł</div>
+                </div>
+              </div>
+              <p class="note-sm">Bez „Idę”.</p>
+            </div>
+          </div>
+          <p class="caption">Rośliny · bez Idę</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLISH -->
+    <section id="panel">
+      <h2>3. Publikacja</h2>
+      <p class="sub">Checkboxy + komunikat → start. Plus otwiera kreator.</p>
+      <div class="row">
+        <div>
+          <div class="phone">
+            <div class="bar">Co pokazać na tablicy</div>
+            <div class="wrap">
+              <div class="checks">
+                <label class="check">
+                  <input type="checkbox" checked disabled>
+                  <div><strong>Ogłoszenie</strong><span>z „Idę”</span></div>
+                </label>
+                <label class="check">
+                  <input type="checkbox" checked disabled>
+                  <div><strong>Wizytówka</strong><span>bez zapisów</span></div>
+                </label>
+              </div>
+              <button class="btn main" type="button" disabled>Opublikuj</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="phone">
+            <div class="bar">Sukces</div>
+            <div class="wrap">
+              <div class="toast">
+                <h4>Opublikowane</h4>
+                <p>Widać na tapin.app/pilates</p>
+                <button class="btn main" type="button" disabled>Wróć na start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="phone">
+            <div class="bar">Drugie ogłoszenie</div>
+            <div class="modal-bg">
+              <div class="modal">
+                <h4>Masz już ogłoszenie na tablicy</h4>
+                <p>Zdjąć „Warsztaty weekend” i wystawić to?</p>
+                <button class="btn main" type="button" disabled>Tak</button>
+                <button class="btn second" type="button" disabled>Anuluj</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kolory">
+      <h2>4. Kolory ceny (bez pomarańczy)</h2>
+      <div class="phone">
+        <div class="bar">Paleta</div>
+        <div class="wrap">
+          <div class="swatches">
+            <span class="swatch" style="background:#5F9E94"></span>
+            <span class="swatch" style="background:#7A9E8E"></span>
+            <span class="swatch" style="background:#6BB3A8"></span>
+            <span class="swatch" style="background:#6B8CAD"></span>
+            <span class="swatch" style="background:#5B7C99"></span>
+            <span class="swatch" style="background:#3A4150"></span>
+            <span class="swatch" style="background:#6B7280"></span>
+            <span class="swatch" style="background:#4B5563"></span>
+            <span class="swatch" style="background:#E8EEEC"></span>
+            <span class="swatch" style="background:#F0EBE3"></span>
+            <span class="swatch" style="background:#8B7A9E"></span>
+            <span class="swatch" style="background:#6E5A7A"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inne">
+      <h2>5. Odśwież + WhatsApp</h2>
+      <div class="row">
+        <div class="phone">
+          <div class="banner">Nowa wersja <button type="button">Odśwież</button></div>
+          <div class="wrap"><p class="note">Pasek nad dashboardem</p></div>
+        </div>
+        <div class="phone" style="background:#e5ddd5">
+          <div class="bar" style="background:#075e54;color:#fff;border:0">WhatsApp</div>
+          <div class="wrap">
+            <div style="margin-left:auto;max-width:88%;background:#dcf8c6;border-radius:10px;padding:6px;font-size:12px">
+              <div class="poster plants-art" style="aspect-ratio:3/4;border-radius:6px"></div>
+              <div style="padding:8px">Zapisy: <span style="color:#027eb5">tapin.app/pilates</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="lead">Napisz, co zmienić — zwłaszcza start (plus vs ☰) i czy tła tablicy są OK.</p>
+  </div>
+</body>
+</html>

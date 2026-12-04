@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex"><title>Tap In — podgląd kierunku</title>
+  <link rel="stylesheet" href="/css/app.css?v=r4"><link rel="stylesheet" href="/css/panel.css?v=r4">
+  <link id="theme-css" rel="stylesheet" href="/demo/design-modern.css">
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme') || 'iris';
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('#theme-css').href = theme === 'blue' ? '/demo/design-blue.css' : theme === 'porcelain' ? '/demo/design-porcelain.css' : ['sage','ink','apricot'].includes(theme) ? '/demo/design-themes.css' : '/demo/design-modern.css';
+  </script>
+</head>
+<body class="panel"><div class="app" id="app"><p>Wczytuję lokalny podgląd…</p></div><script type="module" src="/demo/design-preview.js"></script></body>
+</html>

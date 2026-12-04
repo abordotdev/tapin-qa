@@ -1,0 +1,291 @@
+rules_version = '2';
+
+// Canonical studio data is private. Public projections contain only published
+// content; views are write-only events whose totals only the owner can read.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function ownsStudio(slug) {
+      return signedIn()
+        && get(/databases/$(database)/documents/studios/$(slug)).data.ownerUid == request.auth.uid;
+    }
+
+    function changedKeys() {
+      return incoming().diff(resource.data).affectedKeys();
+    }
+
+    function standingFieldsOk() {
+      let data = incoming();
+      return (!("standingTitle" in data) || (data.standingTitle is string && data.standingTitle.size() <= 200))
+        && (!("standingWhenText" in data) || (data.standingWhenText is string && data.standingWhenText.size() <= 4000))
+        && (!("standingWhenSlots" in data) || (data.standingWhenSlots is string && data.standingWhenSlots.size() <= 8000))
+        && (!("standingPriceItems" in data) || (data.standingPriceItems is string && data.standingPriceItems.size() <= 8000))
+        && (!("standingScheduleState" in data) || (data.standingScheduleState is string && data.standingScheduleState.size() <= 18000))
+        && (!("standingPrice" in data) || (data.standingPrice is string && data.standingPrice.size() <= 40))
+        && (!("standingSignupsUntil" in data) || (data.standingSignupsUntil is string && data.standingSignupsUntil.size() <= 10))
+        && (!("standingLayout" in data) || (data.standingLayout is string && data.standingLayout.size() <= 20))
+        && (!("standingColour" in data) || (data.standingColour is string && data.standingColour.size() <= 20))
+        && (!("standingPriceMode" in data) || data.standingPriceMode in ['circle', 'text'])
+        && (!("standingInkColour" in data) || (data.standingInkColour is string && data.standingInkColour.size() <= 20))
+        && (!("standingHeadingColour" in data) || (data.standingHeadingColour is string && data.standingHeadingColour.size() <= 20))
+        && (!("standingHeadingBold" in data) || data.standingHeadingBold is bool)
+        && (!("standingScheduleStyle" in data) || data.standingScheduleStyle in ["agenda", "table", "calendar"])
+        && (!("standingTitleAlign" in data) || data.standingTitleAlign in ['left', 'center', 'right'])
+        && (!("standingBodyAlign" in data) || data.standingBodyAlign in ['left', 'center', 'right'])
+        && (!("standingTitleSize" in data) || data.standingTitleSize in ['small', 'medium', 'large'])
+        && (!("standingBodySize" in data) || data.standingBodySize in ['small', 'medium', 'large'])
+        && (!("standingTitleItalic" in data) || data.standingTitleItalic is bool)
+        && (!("standingBodyItalic" in data) || data.standingBodyItalic is bool)
+        && (!("standingLinkUrl" in data) || (data.standingLinkUrl is string && data.standingLinkUrl.size() <= 2000))
+        && (!("standingLinkColour" in data) || (data.standingLinkColour is string && (data.standingLinkColour == '' || data.standingLinkColour.matches('^#[0-9a-fA-F]{6}$'))))
+        && (!("standingLinkLabel" in data) || (data.standingLinkLabel is string && data.standingLinkLabel.size() <= 60))
+        && (!("standingBodyBold" in data) || data.standingBodyBold is bool)
+        && (!("standingBackgroundColour" in data) || (data.standingBackgroundColour is string && (data.standingBackgroundColour == '' || data.standingBackgroundColour.matches('^#[0-9a-fA-F]{6}$'))))
+        && (!("standingCustomArt" in data) || (data.standingCustomArt is string && data.standingCustomArt.size() <= 130000))
+        && (!("standingHistory" in data) || (data.standingHistory is string && data.standingHistory.size() <= 8000))
+        && (!("standingOnBoard" in data) || data.standingOnBoard is bool)
+        && (!("logoScale" in data) || data.logoScale is number)
+        && (!("logoOffsetX" in data) || data.logoOffsetX is number)
+        && (!("logoOffsetY" in data) || data.logoOffsetY is number)
+        && (!("viewsDay" in data) || data.viewsDay is int)
+        && (!("viewsDayKey" in data) || (data.viewsDayKey is string && data.viewsDayKey.size() <= 10))
+        && (!("viewsWeek" in data) || data.viewsWeek is int)
+        && (!("viewsWeekKey" in data) || (data.viewsWeekKey is string && data.viewsWeekKey.size() <= 10))
+        && (!("viewsMonth" in data) || data.viewsMonth is int)
+        && (!("viewsMonthKey" in data) || (data.viewsMonthKey is string && data.viewsMonthKey.size() <= 7))
+        && (!("viewsYear" in data) || data.viewsYear is int)
+        && (!("viewsYearKey" in data) || (data.viewsYearKey is string && data.viewsYearKey.size() <= 4));
+    }
+
+    function validStudio() {
+      let data = incoming();
+      return data.keys().hasAll(['ownerUid', 'name', 'standingText', 'createdAt'])
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 60
+        && data.standingText is string
+        && data.standingText.size() <= 1000
+        && (!("logoData" in data) || (data.logoData is string && data.logoData.size() <= 200000))
+        && (!("boardLayout" in data) || (data.boardLayout is string && data.boardLayout.size() <= 20))
+        && standingFieldsOk();
+    }
+
+    // Owner edits: keep ownerUid, allow optional logo. createdAt is not required
+    // on every PATCH — older writes and logo-only saves were failing here.
+    function validStudioUpdate() {
+      let data = incoming();
+      return data.ownerUid == resource.data.ownerUid
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 60
+        && data.standingText is string
+        && data.standingText.size() <= 1000
+        && (!("logoData" in data) || (data.logoData is string && data.logoData.size() <= 200000))
+        && (!("boardLayout" in data) || (data.boardLayout is string && data.boardLayout.size() <= 20))
+        && standingFieldsOk();
+    }
+
+    function validAnnouncement() {
+      let data = incoming();
+      return data.keys().hasAll(['title', 'whenText', 'body', 'price', 'signupsUntil', 'createdAt'])
+        && data.title is string
+        && data.title.size() <= 200
+        && data.whenText is string
+        && data.whenText.size() <= 4000
+        && data.body is string
+        && data.body.size() <= 1000
+        && (!("priceItems" in data) || (data.priceItems is string && data.priceItems.size() <= 8000))
+        && (!("scheduleState" in data) || (data.scheduleState is string && data.scheduleState.size() <= 18000))
+        && data.price is string
+        && data.price.size() <= 40
+        && data.signupsUntil is string
+        && data.signupsUntil.size() <= 10
+        && (!("expiresAtMillis" in data) || data.expiresAtMillis is int)
+        && (!("whenSlots" in data) || (data.whenSlots is string && data.whenSlots.size() <= 8000))
+        && (!("visibility" in data) || data.visibility in ['live', 'off', 'draft'])
+        && (!("buttonText" in data) || (data.buttonText is string && data.buttonText.size() <= 30))
+        && (!("doneText" in data) || (data.doneText is string && data.doneText.size() <= 80))
+        && (!("signupsEnabled" in data) || data.signupsEnabled is bool)
+        && (!("askName" in data) || data.askName is bool)
+        && (!("declineText" in data) || (data.declineText is string && data.declineText.size() <= 30))
+        && (!("layout" in data) || data.layout is string)
+        && (!("colour" in data) || data.colour is string)
+        && (!("priceMode" in data) || data.priceMode in ['circle', 'text'])
+        && (!("inkColour" in data) || (data.inkColour is string && data.inkColour.size() <= 20))
+        && (!("headingColour" in data) || (data.headingColour is string && data.headingColour.size() <= 20))
+        && (!("headingBold" in data) || data.headingBold is bool)
+        && (!("scheduleStyle" in data) || data.scheduleStyle in ["agenda", "table", "calendar"])
+        && (!("titleAlign" in data) || data.titleAlign in ['left', 'center', 'right'])
+        && (!("bodyAlign" in data) || data.bodyAlign in ['left', 'center', 'right'])
+        && (!("titleSize" in data) || data.titleSize in ['small', 'medium', 'large'])
+        && (!("bodySize" in data) || data.bodySize in ['small', 'medium', 'large'])
+        && (!("titleItalic" in data) || data.titleItalic is bool)
+        && (!("bodyItalic" in data) || data.bodyItalic is bool)
+        && (!("linkUrl" in data) || (data.linkUrl is string && data.linkUrl.size() <= 2000))
+        && (!("linkColour" in data) || (data.linkColour is string && (data.linkColour == '' || data.linkColour.matches('^#[0-9a-fA-F]{6}$'))))
+        && (!("linkLabel" in data) || (data.linkLabel is string && data.linkLabel.size() <= 60))
+        && (!("bodyBold" in data) || data.bodyBold is bool)
+        && (!("backgroundColour" in data) || (data.backgroundColour is string && (data.backgroundColour == '' || data.backgroundColour.matches('^#[0-9a-fA-F]{6}$'))))
+        && (!("customArt" in data) || (data.customArt is string && data.customArt.size() <= 130000))
+        && (!("sortOrder" in data) || data.sortOrder is int);
+    }
+
+    // status: 'yes' means coming, 'no' means not this time.
+    function validSignup() {
+      return incoming().keys().hasAll(['name', 'createdAt', 'status'])
+        && incoming().keys().hasOnly(['name', 'createdAt', 'status'])
+        && incoming().name is string
+        && incoming().name.size() <= 40
+        && incoming().createdAt is string
+        && incoming().createdAt.size() <= 30
+        && incoming().status in ['yes', 'no'];
+    }
+
+    function publicStudioFields() {
+      return ["name","standingText","boardLayout","logoData","logoScale","logoOffsetX","logoOffsetY","standingOnBoard","standingTitle","standingWhenText","standingWhenSlots","standingPrice","standingPriceItems","standingLayout","standingColour","standingPriceMode","standingInkColour","standingBackgroundColour","standingScheduleStyle","standingHeadingColour","standingHeadingBold","standingBodyBold","standingCustomArt","standingTitleAlign","standingBodyAlign","standingTitleSize","standingBodySize","standingTitleItalic","standingBodyItalic","standingLinkUrl","standingLinkLabel","standingLinkColour"];
+    }
+
+    function publicAnnouncementFields() {
+      return ["title","whenText","whenSlots","body","price","priceItems","signupsUntil","expiresAtMillis","signupsEnabled","askName","buttonText","declineText","doneText","layout","colour","priceMode","inkColour","backgroundColour","scheduleStyle","headingColour","headingBold","bodyBold","customArt","visibility","titleAlign","bodyAlign","titleSize","bodySize","titleItalic","bodyItalic","linkUrl","linkLabel","linkColour"];
+    }
+
+    function projectionOf(source, allowed) {
+      return incoming().keys().hasOnly(allowed)
+        && incoming().keys().hasOnly(source.keys())
+        && incoming().diff(source).changedKeys().size() == 0;
+    }
+
+    function published(slug, annId) {
+      let entry = get(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)).data;
+      return entry.visibility == 'live'
+        && entry.get('expiresAtMillis', 253402300799999) > request.time.toMillis();
+    }
+
+    match /studios/{slug} {
+      allow get, list: if signedIn() && resource.data.ownerUid == request.auth.uid;
+      allow create: if signedIn() && request.auth.token.email_verified == true
+        && get(/databases/$(database)/documents/panelAccess/$(request.auth.token.email)).data.enabled == true
+        && incoming().ownerUid == request.auth.uid && validStudio();
+      allow update: if ownsStudio(slug) && validStudioUpdate();
+      allow delete: if false;
+
+      match /public/{documentId} {
+        allow get: if documentId == 'board';
+        allow list: if false;
+        allow create, update: if documentId == 'board'
+          && signedIn()
+          && getAfter(/databases/$(database)/documents/studios/$(slug)).data.ownerUid == request.auth.uid
+          && projectionOf(getAfter(/databases/$(database)/documents/studios/$(slug)).data, publicStudioFields());
+        allow delete: if ownsStudio(slug);
+      }
+
+      match /publicAnnouncements/{annId} {
+        allow get: if ownsStudio(slug) || (resource.data.visibility == 'live' && published(slug, annId));
+        allow list: if ownsStudio(slug);
+        allow create, update: if ownsStudio(slug)
+          && getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)).data.visibility == 'live'
+          && projectionOf(getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)).data, publicAnnouncementFields());
+        allow delete: if ownsStudio(slug);
+      }
+
+      // Index records contain no content or counters. Each content fetch still
+      // checks the canonical publication state and deadline.
+      match /publicIndex/{annId} {
+        allow get, list: if true;
+        allow create, update: if ownsStudio(slug)
+          && incoming().keys().hasOnly(['visibility']) && incoming().visibility == 'live'
+          && getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)).data.visibility == 'live';
+        allow delete: if ownsStudio(slug);
+      }
+
+      match /viewEvents/{eventId} {
+        allow read: if ownsStudio(slug);
+        allow create: if eventId.matches('^[a-f0-9-]{36}$')
+          && exists(/databases/$(database)/documents/studios/$(slug)/public/board)
+          && incoming().keys().hasOnly(['target', 'recordedAt'])
+          && incoming().keys().hasAll(['target', 'recordedAt'])
+          && incoming().recordedAt == request.time
+          && incoming().target is string
+          && (incoming().target in ['board', 'standing']
+            || (incoming().target.matches('^announcement:[a-zA-Z0-9-]+$')
+              && published(slug, incoming().target.replace('announcement:', ''))));
+        allow update, delete: if false;
+      }
+
+      match /private/{documentId} {
+        allow read: if ownsStudio(slug);
+        allow create, update: if ownsStudio(slug)
+          && documentId == 'history'
+          && incoming().keys().hasOnly(['entries', 'legacy'])
+          && incoming().entries is string && incoming().entries.size() <= 500000
+          && (!('legacy' in incoming()) || (incoming().legacy is string && incoming().legacy.size() <= 8000));
+        allow delete: if ownsStudio(slug);
+      }
+
+      match /drafts/{draftId} {
+        allow read, delete: if ownsStudio(slug);
+        allow create, update: if ownsStudio(slug)
+          && incoming().keys().hasOnly(['content', 'step'])
+          && incoming().content is string && incoming().content.size() <= 250000
+          && incoming().step is int && incoming().step >= 0 && incoming().step <= 6;
+      }
+
+      match /announcements/{annId} {
+        allow read: if ownsStudio(slug);
+        allow create, update: if ownsStudio(slug) && validAnnouncement();
+        allow delete: if ownsStudio(slug);
+
+        match /signups/{signupId} {
+          allow get, list: if ownsStudio(slug);
+          allow create: if validSignup()
+            && published(slug, annId)
+            && get(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)).data.get('signupsEnabled', true) != false
+            && get(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)).data.get('expiresAtMillis', 253402300799999) > request.time.toMillis()
+            && !exists(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/receipts/$(signupId))
+            && getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/receipts/$(signupId)).data.active == true
+            && getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/receipts/$(signupId)).data.status == incoming().status;
+          allow update: if false;
+          // The random id is the participant's cancellation capability. It is
+          // never listed publicly, and cancellation must update its receipt.
+          allow delete: if ownsStudio(slug)
+            || (getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/receipts/$(signupId)).data.active == false
+              && getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/receipts/$(signupId)).data.status == resource.data.status);
+        }
+
+        match /receipts/{receiptId} {
+          allow get: if true;
+          allow list, delete: if ownsStudio(slug);
+          allow create: if incoming().keys().hasOnly(['active', 'status'])
+            && incoming().active is bool && incoming().status in ['yes', 'no']
+            && (incoming().active == true
+              ? getAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/signups/$(receiptId)).data.status == incoming().status
+              : (exists(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/signups/$(receiptId))
+                && get(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/signups/$(receiptId)).data.status == incoming().status
+                && !existsAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/signups/$(receiptId))));
+          allow update: if incoming().keys().hasOnly(['active', 'status'])
+            && incoming().active == false && resource.data.active == true
+            && incoming().status == resource.data.status
+            && !existsAfter(/databases/$(database)/documents/studios/$(slug)/announcements/$(annId)/signups/$(receiptId));
+        }
+      }
+    }
+
+    match /panelAccess/{email} {
+      allow get: if signedIn() && request.auth.token.email_verified == true
+        && request.auth.token.email == email;
+      allow list, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

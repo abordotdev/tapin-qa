@@ -1,0 +1,45 @@
+/* Alternative homepage composition, scoped to the personal proposal. */
+html[data-theme="atelier"] body.panel {
+  --paper: #f5f3ef;
+  --ink: #465567;
+  --ink-soft: #7c858e;
+  --stone: #e4e4e1;
+  --secondary-tag: #eae1d6;
+  --primary-start: #9caebd;
+  --primary-end: #e9f3fb;
+}
+html[data-theme="atelier"] .design-header { padding: 25px 26px 20px; border-bottom: 1px solid #e7e3dd; }
+html[data-theme="atelier"] .design-brand { font-weight: 500; letter-spacing: -.06em; }
+html[data-theme="atelier"] .screen { padding: 22px 20px 30px; }
+html[data-theme="atelier"] .atelier-overview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 23px 21px 20px;
+  margin-bottom: 30px;
+  border-radius: 25px;
+  border: 1px solid #fff;
+  background: radial-gradient(ellipse at 100% 0, #dce8f050, transparent 65%), linear-gradient(135deg, #e5e3df, #faf8f3 72%);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 22px -17px #787f894f;
+}
+html[data-theme="atelier"] .atelier-overview::after { content: ""; position: absolute; width: 135px; height: 175px; right: -42px; top: -30px; z-index: -1; border-radius: 70px; border: 1px solid #ffffffa1; transform: rotate(25deg); box-shadow: inset 8px 2px 20px #ffffff7a, 7px 10px 30px #a7a79f13; }
+html[data-theme="atelier"] .studio-head { padding: 0; margin: 0 0 26px; align-items: flex-start; }
+html[data-theme="atelier"] .studio-head::after { display: none; }
+html[data-theme="atelier"] .studio-head h1 { font-size: 35px; letter-spacing: -.06em; }
+html[data-theme="atelier"] .studio-mark { border-radius: 14px; width: 43px; height: 43px; border-width: 2px; }
+html[data-theme="atelier"] .stats-strip { background: #ffffff73; border: 1px solid #ffffffc7; border-radius: 13px; padding: 14px 0; margin-bottom: 17px; }
+html[data-theme="atelier"] .stats-strip strong { font-size: 27px; font-weight: 450; }
+html[data-theme="atelier"] .atelier-overview .actions { margin: 0; }
+html[data-theme="atelier"] .btn.main { font-size: 13px; padding: 14px; box-shadow: inset 0 1px 0 #fff, 0 5px 10px #7c8a9817; }
+html[data-theme="atelier"] .tile-wrap { position: relative; padding-left: 25px; }
+html[data-theme="atelier"] .tile-wrap::before { content: var(--card-order); position: absolute; left: 1px; top: 22px; color: #a39d93; font-size: 10px; font-variant-numeric: tabular-nums; letter-spacing: .03em; }
+html[data-theme="atelier"] .tile-wrap::after { content: ""; position: absolute; left: 6px; top: 44px; bottom: 10px; width: 1px; background: linear-gradient(#d8d5ce, #d8d5ce00); }
+html[data-theme="atelier"] .tile { border-radius: 16px; padding: 19px; background: linear-gradient(120deg, #ffffff, #f9fbfd); border-color: #fff; margin-bottom: 22px; box-shadow: 0 8px 24px -15px #727e8d3b; }
+html[data-theme="atelier"] .tile h2 { font-family: "Segoe UI", Manrope, sans-serif; font-size: 22px; font-weight: 500; letter-spacing: -.035em; }
+html[data-theme="atelier"] .tile-heading { margin-bottom: 15px; }
+html[data-theme="atelier"] .tile-description { font-size: 13px; line-height: 1.75; }
+html[data-theme="atelier"] .tile-hero { background: linear-gradient(125deg, #eee5d9, #faf7f1 78%); }
+html[data-theme="atelier"] .tile-hero .kind-label { background: #ffffff80; border: 1px solid #ede6db; }
+html[data-theme="atelier"] .btn { border-radius: 9px; }
+html[data-theme="atelier"] .bottom-nav { border-radius: 16px; background: #fffffff0; border-color: #fff; box-shadow: 0 7px 25px #797c851c; }
+html[data-theme="atelier"] .bottom-nav-item.on { background: linear-gradient(130deg, #c6d4e0, #eef5fa); color: #526a80; }

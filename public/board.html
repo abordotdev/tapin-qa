@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tablica — Tap In</title>
+    <link rel="manifest" href="/manifest.webmanifest?v=pearl" />
+    <link rel="icon" href="/icons/mark-pearl.png?v=pearl" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-pearl.png?v=pearl" />
+    <meta name="theme-color" content="#E8E9EC" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tap In" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/app.css" />
+    <meta property="og:site_name" content="Tap In" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tap In — tablica studia" />
+    <meta property="og:description" content="Ogłoszenia studia. Kliknij i zapisz się bez konta." />
+    <meta property="og:image" content="https://tapin-studio.web.app/art/art-plants.png" />
+    <meta property="og:image:alt" content="Tap In — tablica ogłoszeń" />
+    <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="/css/pearl.css?v=pearl1" />
+    <link rel="stylesheet" href="/css/pearl-board.css?v=pearl1" />
+    <link rel="stylesheet" href="/css/loading.css" />
+  </head>
+  <body class="public-board">
+    <div class="wrap">
+      <section id="loading"><div class="app-loading" role="status" aria-label="Ładowanie aplikacji" aria-busy="true"><img src="/icons/tapin-pearl.svg" alt="" aria-hidden="true" /><div class="loading-track" aria-hidden="true"><span class="loading-fill"></span></div><span class="loading-label">Ładowanie aplikacji</span></div></section>
+
+      <section id="missing" hidden>
+        <h1>Nie ma takiej tablicy</h1>
+        <p>Sprawdź adres w wiadomości. Możliwe, że studio jeszcze jej nie założyło.</p>
+      </section>
+
+      <section id="trouble" hidden>
+        <h1>Nie udało się otworzyć tablicy</h1><p>Sprawdź połączenie i spróbuj ponownie.</p><button type="button" onclick="location.reload()">Spróbuj ponownie</button>
+        <p class="error-detail" id="trouble-detail"></p>
+      </section>
+
+      <section id="board" hidden>
+        <header class="board-header">
+          <h1 id="studio-name"></h1>
+        </header>
+
+        <div class="past-bar" id="past-bar" hidden>
+          <span id="past-text">To już się odbyło. Aktualne rzeczy są na tablicy:</span>
+          <a id="back-link" href="#"></a>
+        </div>
+
+        <div class="standing" id="standing" hidden>
+          <p id="standing-text"></p>
+        </div>
+
+        <div id="announcements"></div>
+
+        <footer class="board-footer">
+          <p id="address"></p>
+        </footer>
+      </section>
+    </div>
+
+    <script type="module">
+      import("/js/boot.js").then(({ boot }) => boot("board")).catch((error) => {
+        console.error(error);
+        const box = document.createElement('div');
+        box.className = 'load-error';
+        box.setAttribute('role', 'alert');
+        const message = document.createElement('p');
+        message.textContent = 'Nie udało się otworzyć aplikacji. Sprawdź połączenie i spróbuj ponownie.';
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.textContent = 'Spróbuj ponownie';
+        retry.addEventListener('click', () => location.reload());
+        box.append(message, retry);
+        document.querySelector('.wrap').replaceChildren(box);
+      });
+    </script>
+  </body>
+</html>

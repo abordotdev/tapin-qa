@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Ani — tablica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16241C;
+    --ink-soft:#4A5B51;
+    --paper:#F1F3EE;
+    --card:#FFFFFF;
+    --line:#DDE2D8;
+    --green:#14603A;
+    --green-dark:#0E4A2C;
+    --alert:#7A2E1F;
+    --alert-bg:#F7E9E4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.5;
+  }
+  .wrap{max-width:33rem;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+
+  header{margin-bottom:2.25rem}
+  h1{
+    font-size:clamp(2.1rem,8vw,2.9rem);
+    font-weight:800;
+    letter-spacing:-.035em;
+    line-height:1.02;
+    margin:0 0 .5rem;
+  }
+  .aktualne{color:var(--ink-soft);font-size:.95rem;margin:0}
+
+  section{margin-bottom:1.5rem}
+  h2{
+    font-size:1.05rem;
+    font-weight:800;
+    letter-spacing:-.01em;
+    margin:0 0 .75rem;
+  }
+
+  .pilne{
+    background:var(--alert-bg);
+    color:var(--alert);
+    border-radius:14px;
+    padding:1.1rem 1.25rem;
+  }
+  .pilne h2{margin-bottom:.3rem;color:var(--alert)}
+  .pilne p{margin:0;font-weight:500}
+
+  .tydzien{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:.4rem 1.25rem;
+  }
+  .dzien{
+    display:flex;
+    gap:1rem;
+    padding:.85rem 0;
+    border-bottom:1px solid var(--line);
+  }
+  .dzien:last-child{border-bottom:0}
+  .dzien dt{
+    flex:0 0 2.6rem;
+    font-weight:700;
+    color:var(--ink-soft);
+  }
+  .dzien dd{margin:0;font-weight:500}
+  .pusty dd{color:var(--ink-soft);font-weight:400}
+  dl{margin:0}
+
+  .warsztat{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:1.35rem 1.25rem;
+  }
+  .warsztat h2{font-size:1.35rem;letter-spacing:-.02em;margin-bottom:.15rem}
+  .kiedy{color:var(--ink-soft);margin:0 0 .9rem;font-weight:500}
+  .warsztat p.opis{margin:0 0 1.1rem}
+  .cena{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:0 0 1.1rem}
+
+  label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+  input[type=text]{
+    width:100%;
+    font:inherit;
+    padding:.7rem .85rem;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:var(--paper);
+    color:var(--ink);
+    margin-bottom:.75rem;
+  }
+  input[type=text]:focus-visible,button:focus-visible{
+    outline:3px solid var(--green);
+    outline-offset:2px;
+  }
+  .akcje{display:flex;gap:.6rem}
+  button{
+    font:inherit;
+    font-weight:700;
+    padding:.8rem 1.4rem;
+    border-radius:10px;
+    cursor:pointer;
+    border:1px solid var(--green);
+  }
+  .tak{background:var(--green);color:#fff;flex:1}
+  .tak:hover{background:var(--green-dark)}
+  .nie{background:transparent;color:var(--green)}
+  .licznik{margin:.9rem 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  .potwierdzone{
+    background:#E4EFE7;
+    border-radius:10px;
+    padding:.9rem 1rem;
+    margin-top:.2rem;
+  }
+  .potwierdzone p{margin:0 0 .6rem;font-weight:700;color:var(--green-dark)}
+  .wypisz{
+    background:none;border:0;padding:0;
+    color:var(--ink-soft);font-weight:500;
+    text-decoration:underline;cursor:pointer;
+  }
+  [hidden]{display:none}
+
+  footer{margin-top:2.5rem;color:var(--ink-soft);font-size:.85rem}
+  .makieta{
+    margin-top:1.25rem;
+    padding:.75rem .9rem;
+    border:1px dashed var(--line);
+    border-radius:10px;
+    font-size:.8rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Studio Ani</h1>
+    <p class="aktualne">Aktualne na 9 września</p>
+  </header>
+
+  <section class="pilne">
+    <h2>Przerwa świąteczna</h2>
+    <p>24–26 grudnia studio nieczynne. Wracamy 27 grudnia o zwykłych porach.</p>
+  </section>
+
+  <section class="tydzien">
+    <dl>
+      <div class="dzien"><dt>Pn</dt><dd>Reformer 17:30 · Mata 19:00</dd></div>
+      <div class="dzien"><dt>Wt</dt><dd>1:1 Ania 16:00</dd></div>
+      <div class="dzien pusty"><dt>Śr</dt><dd>brak zajęć</dd></div>
+      <div class="dzien"><dt>Cz</dt><dd>Reformer 18:00</dd></div>
+      <div class="dzien"><dt>Pt</dt><dd>Mata 10:00</dd></div>
+      <div class="dzien"><dt>So</dt><dd>Warsztat 11:00</dd></div>
+    </dl>
+  </section>
+
+  <section class="warsztat">
+    <h2>Warsztat: oddech i mobilność</h2>
+    <p class="kiedy">Sobota 11:00 · 90 minut</p>
+    <p class="opis">Praca z przeponą i klatką piersiową. Dla wszystkich, którzy czują sztywność w górnych żebrach. Mata i sprzęt na miejscu.</p>
+    <p class="cena">80 zł</p>
+
+    <form id="zapis">
+      <label for="imie">Twoje imię</label>
+      <input type="text" id="imie" name="imie" placeholder="np. Kasia" autocomplete="given-name" required>
+      <div class="akcje">
+        <button type="submit" class="tak">Idę</button>
+        <button type="button" class="nie" id="nie">Nie tym razem</button>
+      </div>
+    </form>
+
+    <div class="potwierdzone" id="potwierdzenie" hidden>
+      <p id="potwierdzenie-tekst">Idziesz</p>
+      <button type="button" class="wypisz" id="wypisz">Jednak nie idę</button>
+    </div>
+
+    <p class="licznik"><span id="ile">7</span> osób idzie</p>
+  </section>
+
+  <footer>
+    <p>tapin.app/studio-ani</p>
+    <div class="makieta">
+      Makieta. Zapisy nie są nigdzie wysyłane — licznik zmienia się tylko w tej przeglądarce.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  const form = document.getElementById('zapis');
+  const potwierdzenie = document.getElementById('potwierdzenie');
+  const tekst = document.getElementById('potwierdzenie-tekst');
+  const ile = document.getElementById('ile');
+  const bazowo = 7;
+
+  function pokazZapis(imie){
+    form.hidden = true;
+    potwierdzenie.hidden = false;
+    tekst.textContent = imie ? imie + ' — idziesz' : 'Idziesz';
+    ile.textContent = bazowo + 1;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    pokazZapis(document.getElementById('imie').value.trim());
+  });
+
+  document.getElementById('nie').addEventListener('click', function(){
+    form.hidden = true;
+    potwierdzenie.hidden = false;
+    tekst.textContent = 'Nie tym razem';
+    document.getElementById('wypisz').textContent = 'Jednak idę';
+  });
+
+  document.getElementById('wypisz').addEventListener('click', function(){
+    form.hidden = false;
+    potwierdzenie.hidden = true;
+    ile.textContent = bazowo;
+    document.getElementById('wypisz').textContent = 'Jednak nie idę';
+  });
+</script>
+</body>
+</html>

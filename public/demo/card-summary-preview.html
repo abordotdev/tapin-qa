@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podgląd kafelków — Tapin</title>
+  <style>
+    :root { --paper:#e8e9ec; --card:#f7f9fa; --ink:#263c4a; --muted:#546671; --aqua:#235e64; --violet:#655177; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI",sans-serif; }
+    main { max-width:460px; margin:32px auto; padding:0 20px 32px; }
+    .brand { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .brand img { width:42px; height:42px; }
+    .brand strong { font-size:24px; }
+    .preview-note { font-size:13px; line-height:1.5; color:var(--muted); margin:0 0 24px; }
+    article { --accent:var(--aqua); background:var(--card); border-radius:24px; padding:24px; margin-bottom:24px; box-shadow:6px 8px 16px #c7cdd3,-5px -5px 12px #fff; border-top:5px solid var(--accent); }
+    article.card { --accent:var(--violet); }
+    header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    h2 { font-size:21px; margin:0; color:var(--accent); font-weight:750; }
+    .visibility { display:flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); }
+    .visibility input { accent-color:var(--accent); width:18px; height:18px; margin:0; }
+    .help { font-size:13px; line-height:1.55; color:var(--muted); margin:12px 0 20px; padding-bottom:20px; border-bottom:1px solid #d7dfe3; }
+    h3 { font-size:24px; line-height:1.25; margin:0 0 20px; overflow-wrap:anywhere; letter-spacing:-.02em; }
+    .numbers { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 0 20px; }
+    .numbers div + div { border-left:1px solid #d7dfe3; padding-left:20px; }
+    .numbers dt { font-size:13px; color:var(--muted); }
+    .numbers dd { margin:0 0 4px; font-size:38px; line-height:1.15; font-weight:750; color:var(--accent); font-variant-numeric:tabular-nums; }
+    .numbers div { display:flex; flex-direction:column-reverse; align-items:flex-start; justify-content:flex-end; }
+    .deadline { font-size:13px; font-weight:700; margin:0 0 20px; }
+    .open { display:block; text-align:center; text-decoration:none; color:var(--accent); border:1px solid var(--accent); padding:13px 12px; border-radius:14px; font-size:14px; font-weight:700; }
+    .open:hover { background:#e8eff1; }
+    :focus-visible { outline:3px solid var(--accent,var(--aqua)); outline-offset:4px; }
+    @media(max-width:360px) { main { padding:0 12px; } article { padding:20px; } header { flex-wrap:wrap; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="/icons/tapin-pearl.svg" alt=""><strong>Tapin</strong></div>
+  <p class="preview-note">Podgląd kafelków · dane lokalne.<br>Zmiany tutaj nie są zapisywane.</p>
+  <div id="cards">Wczytuję podgląd…</div>
+</main>
+<script type="module">
+  import { el } from '/js/dom.js';
+  import { homeAnnouncement, formatDate, isStandingVisible } from '/js/dates.js';
+  const decode = (doc) => ({ slug:doc.name.split('/').pop(), ...Object.fromEntries(Object.entries(doc.fields || {}).map(([key,v]) => [key,v.stringValue ?? v.booleanValue ?? (v.integerValue !== undefined ? Number(v.integerValue) : v.doubleValue ?? null)])) });
+  async function read(path) {
+    const response = await fetch('/__local/documents/'+path);
+    if (!response.ok) throw new Error('Podgląd wymaga lokalnej aplikacji.');
+    return response.json();
+  }
+  const metric = (label,value) => el('div',{},el('dt',{},label),el('dd',{},String(value ?? 0)));
+  function card({kind,help,title,visible,views,signups,until,href}) {
+    const state=el('span',{},visible?'Widoczne':'Ukryte');
+    const toggle=el('input',{type:'checkbox',checked:visible,'aria-label':kind+' — widoczność w podglądzie',onChange:e=>{state.textContent=e.target.checked?'Widoczne':'Ukryte';}});
+    return el('article',{className:kind==='Wizytówka'?'card':''},
+      el('header',{},el('h2',{},kind),el('label',{className:'visibility'},toggle,state)),
+      el('p',{className:'help'},help),
+      el('h3',{},title),
+      el('dl',{className:'numbers'},metric('Odwiedziny',views),signups!==undefined?metric('Zapisane osoby',signups):null),
+      until?el('p',{className:'deadline'},'Ważne do '+formatDate(until)):null,
+      el('a',{className:'open',href},kind==='Wizytówka'?'Zobacz wizytówkę':'Zobacz ogłoszenie')
+    );
+  }
+  try {
+    const studio=decode(await read('studios/pilates'));
+    const announcements=((await read('studios/pilates/announcements')).documents||[]).map(decode);
+    const entry=homeAnnouncement(announcements);
+    document.querySelector('#cards').replaceChildren(
+      ...(entry?[card({kind:'Ogłoszenie',help:'Informacja o zajęciach lub wydarzeniu. Możesz włączyć zapisy i ustawić datę ważności.',title:entry.title,visible:true,views:entry.views,signups:entry.signupsEnabled!==false?Number(entry.goingCount||0):undefined,until:entry.signupsUntil,href:'/panel#/ann/'+encodeURIComponent(entry.slug)})]:[]),
+      card({kind:'Wizytówka',help:'Stałe informacje o studiu. Bez daty ważności i zapisów.',title:studio.standingTitle||studio.name,visible:isStandingVisible(studio,announcements),views:studio.standingViews,href:'/panel#/card'})
+    );
+  } catch(error) { document.querySelector('#cards').textContent=error.message; }
+</script>
+</body>
+</html>

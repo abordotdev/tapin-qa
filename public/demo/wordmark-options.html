@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tapin — pomysły na napis przy logo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e8e9ec;
+        color: #424c5b;
+        font:
+          16px/1.5 'Segoe UI',
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 50px 32px 70px;
+      }
+      h1 {
+        font-size: 32px;
+        letter-spacing: -1.1px;
+        font-weight: 600;
+        margin: 0 0 10px;
+      }
+      p {
+        margin: 0;
+      }
+      .intro {
+        max-width: 700px;
+        color: #627282;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 42px;
+      }
+      .current {
+        border-left: 1px solid #c6cdd6;
+        padding-left: 30px;
+        flex-shrink: 0;
+      }
+      .current p {
+        font-size: 12px;
+        color: #657687;
+        margin-bottom: 8px;
+      }
+      .current img {
+        width: 98px;
+        height: 48px;
+        object-fit: contain;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+      }
+      .option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        color: inherit;
+        background: transparent;
+        border: 1px solid #ffffffbd;
+        border-radius: 26px;
+        padding: 24px 28px;
+        cursor: pointer;
+        box-shadow:
+          8px 10px 18px #c0c7d1,
+          -8px -8px 18px #fff;
+        font: inherit;
+        position: relative;
+      }
+      .option:focus-visible {
+        outline: 3px solid #527c92;
+        outline-offset: 5px;
+      }
+      .option[aria-pressed='true'] {
+        border-color: #6c9aa5;
+        box-shadow:
+          inset 0 0 0 1px #6c9aa5,
+          8px 10px 18px #c0c7d1,
+          -8px -8px 18px #fff;
+      }
+      .option-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .selected {
+        font-size: 12px;
+        font-weight: 400;
+        color: #527384;
+        min-height: 18px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 21px;
+        min-height: 130px;
+        white-space: nowrap;
+      }
+      .brand .mark {
+        width: 73px;
+        height: 73px;
+        flex-shrink: 0;
+        border-radius: 18px;
+        box-shadow:
+          5px 7px 10px #bdc7d2,
+          -4px -4px 10px #fff;
+      }
+      .word {
+        color: #506a7e;
+        line-height: 1.15;
+        display: inline-block;
+      }
+      .signal-i {
+        position: relative;
+        display: inline-block;
+      }
+      .signal {
+        position: absolute;
+        width: 0.46em;
+        height: 0.27em;
+        left: 50%;
+        transform: translateX(-50%);
+        top: -0.055em;
+        fill: none;
+        stroke: #82b4bb;
+        stroke-width: 2.8;
+        stroke-linecap: round;
+        overflow: visible;
+      }
+      .editorial .signal {
+        top: -0.08em;
+      }
+      .compact .signal {
+        top: -0.04em;
+      }
+      .soft .word {
+        font-family: 'Trebuchet MS', sans-serif;
+        font-size: 61px;
+        font-weight: 700;
+        letter-spacing: -3.5px;
+      }
+      .clear .word {
+        font-family: 'Segoe UI', sans-serif;
+        font-size: 55px;
+        font-weight: 350;
+        letter-spacing: -2.3px;
+      }
+      .editorial .word {
+        font-family: Georgia, serif;
+        font-size: 57px;
+        letter-spacing: -2.4px;
+        font-weight: 400;
+      }
+      .compact .word {
+        font-family: Bahnschrift, 'Arial Narrow', sans-serif;
+        font-stretch: condensed;
+        font-size: 47px;
+        letter-spacing: 1px;
+        font-weight: 600;
+      }
+      .description {
+        font-size: 14px;
+        color: #647485;
+        line-height: 1.6;
+        min-height: 45px;
+        max-width: 440px;
+      }
+      .preview-area {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 390px;
+        gap: 70px;
+        margin-top: 60px;
+        align-items: center;
+      }
+      .preview-copy h2 {
+        font-size: 25px;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -0.7px;
+        margin: 0 0 17px;
+      }
+      .preview-copy p {
+        max-width: 390px;
+        color: #637487;
+      }
+      .preview-copy .note {
+        margin-top: 20px;
+        font-size: 13px;
+      }
+      .phone {
+        border: 1px solid #ffffffba;
+        border-radius: 36px;
+        padding: 27px 23px 20px;
+        box-shadow:
+          14px 17px 30px #bdc5d0,
+          -10px -10px 28px #fff;
+        max-width: 390px;
+      }
+      .phone .brand {
+        min-height: 70px;
+        gap: 14px;
+        margin-bottom: 29px;
+      }
+      .phone .mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+      .phone .soft .word {
+        font-size: 39px;
+        letter-spacing: -2.2px;
+      }
+      .phone .clear .word {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+      }
+      .phone .editorial .word {
+        font-size: 38px;
+        letter-spacing: -1.5px;
+      }
+      .phone .compact .word {
+        font-size: 31px;
+        letter-spacing: 0.7px;
+      }
+      .studio {
+        border: 1px solid #ffffffb0;
+        border-radius: 23px;
+        padding: 20px;
+        box-shadow:
+          5px 7px 13px #c0c8d1,
+          -5px -5px 12px #fff;
+      }
+      .studio h3 {
+        font-size: 22px;
+        letter-spacing: -0.7px;
+        margin: 0 0 18px;
+        font-weight: 600;
+      }
+      .metrics {
+        display: flex;
+        justify-content: space-around;
+        padding: 13px 0;
+        border-radius: 16px;
+        box-shadow:
+          inset 3px 4px 8px #bcc6d1,
+          inset -4px -4px 8px #fff;
+        color: #587185;
+      }
+      .metrics span {
+        text-align: center;
+        font-size: 10px;
+      }
+      .metrics b {
+        display: block;
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .card {
+        margin-top: 25px;
+        padding: 18px 20px;
+        border-radius: 23px;
+        border: 1px solid #ffffff99;
+        box-shadow:
+          5px 7px 13px #c0c8d1,
+          -5px -5px 12px #fff;
+      }
+      .tag {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 18px;
+        background: linear-gradient(120deg, #bdd6e1, #c5e2df);
+        color: #466979;
+        font-size: 11px;
+      }
+      .skeleton {
+        height: 9px;
+        border-radius: 7px;
+        background: #d0d8e0;
+        margin-top: 16px;
+        width: 82%;
+      }
+      .skeleton.short {
+        width: 58%;
+        margin-top: 10px;
+      }
+      .preview-button {
+        margin-top: 23px;
+        text-align: center;
+        border: 1px solid white;
+        padding: 10px;
+        border-radius: 25px;
+        font-size: 12px;
+        color: #4b677d;
+        box-shadow:
+          inset 2px 3px 6px #bfd0d680,
+          inset -3px -3px 6px #fff;
+      }
+      .preview-caption {
+        font-size: 11px;
+        color: #73818e;
+        text-align: center;
+        margin-top: 19px;
+      }
+      .recommendation {
+        margin-top: 34px;
+        font-size: 15px;
+        color: #4f6d80;
+      }
+      .recommendation strong {
+        font-weight: 600;
+      }
+      @media (max-width: 760px) {
+        main {
+          padding: 30px 20px 45px;
+        }
+        .top {
+          align-items: flex-start;
+        }
+        .current {
+          padding-left: 18px;
+        }
+        .current img {
+          width: 78px;
+        }
+        h1 {
+          font-size: 26px;
+        }
+        .intro {
+          font-size: 14px;
+        }
+        .options {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .option {
+          padding: 22px;
+        }
+        .brand {
+          gap: 17px;
+        }
+        .brand .mark {
+          width: 62px;
+          height: 62px;
+        }
+        .soft .word {
+          font-size: 52px;
+        }
+        .clear .word {
+          font-size: 47px;
+        }
+        .editorial .word {
+          font-size: 49px;
+        }
+        .compact .word {
+          font-size: 40px;
+        }
+        .preview-area {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          margin-top: 45px;
+        }
+        .phone {
+          width: 100%;
+          margin: auto;
+        }
+        .current {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .option {
+          transition:
+            border-color 0.15s,
+            box-shadow 0.15s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <h1>Jaki napis przy logo?</h1>
+          <p class="intro">
+            Cztery kroje napisu Tapin. W każdym zostają kropka i półkola nad „i”. Kliknij wariant,
+            aby zobaczyć go w nagłówku poniżej.
+          </p>
+        </div>
+        <div class="current">
+          <p>Obecny napis</p>
+          <img
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTUwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcGluIj4NCiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpbmsiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMCIgeTE9IjU1IiB4Mj0iMzEwIiB5Mj0iMTEwIj48c3RvcCBzdG9wLWNvbG9yPSIjNDY1YjcwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjA4Yjk4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+DQogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNpbmspIiBzdHJva2Utd2lkdGg9IjcuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4NCiAgICA8cGF0aCBkPSJNMTUgNTRINzBNNDIuNSA1NFYxMTkiLz4NCiAgICA8cGF0aCBkPSJNMTIxIDg1VjEyME0xMjEgMTAxYzAtMjUtMzktMjUtMzkgMHMzOSAyNSAzOSAwIi8+DQogICAgPHBhdGggZD0iTTE0OSA4NFYxNDNNMTQ5IDEwMWMwLTI1IDQwLTI1IDQwIDBzLTQwIDI1LTQwIDAiLz4NCiAgICA8cGF0aCBkPSJNMjE3IDg0VjExOSIvPg0KICAgIDxwYXRoIGQ9Ik0yNTAgODRWMTE5TTI1MCA5OWMwLTIzIDM4LTIzIDM4IDB2MjAiLz4NCiAgPC9nPg0KICA8Y2lyY2xlIGN4PSIyMTciIGN5PSI1NiIgcj0iOSIgZmlsbD0iIzYwOGI5OCIvPg0KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4MmI0YmIiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPg0KICAgIDxwYXRoIGQ9Ik0yMDUgNDlhMTIgMTIgMCAwIDEgMjQgMCIvPg0KICAgIDxwYXRoIGQ9Ik0xOTYgNDhhMjEgMjEgMCAwIDEgNDIgMCIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+            alt="Obecny napis Tapin"
+          />
+        </div>
+      </header>
+      <section class="options" aria-label="Warianty napisu">
+        <button
+          type="button"
+          class="option soft"
+          data-key="soft"
+          aria-pressed="true"
+          aria-label="Miękki"
+        >
+          <span class="option-title">Miękki<span class="selected">W podglądzie</span></span
+          ><span class="brand"
+            ><img
+              class="mark"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+              alt=""
+            /><span class="word"
+              >Tap<span class="signal-i"
+                >i<svg class="signal" viewBox="0 0 44 25" aria-hidden="true">
+                  <path d="M10 22a12 12 0 0 1 24 0M2 22a20 20 0 0 1 40 0" /></svg></span
+              >n</span
+            ></span
+          ><span class="description"
+            >Zaokrąglone litery, mocniejszy rysunek i spokojne proporcje. Najbliżej miękkiego stylu
+            aplikacji.</span
+          ></button
+        ><button
+          type="button"
+          class="option clear"
+          data-key="clear"
+          aria-pressed="false"
+          aria-label="Prosty"
+        >
+          <span class="option-title">Prosty<span class="selected"></span></span
+          ><span class="brand"
+            ><img
+              class="mark"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+              alt=""
+            /><span class="word"
+              >Tap<span class="signal-i"
+                >i<svg class="signal" viewBox="0 0 44 25" aria-hidden="true">
+                  <path d="M10 22a12 12 0 0 1 24 0M2 22a20 20 0 0 1 40 0" /></svg></span
+              >n</span
+            ></span
+          ><span class="description"
+            >Lekki krój i delikatne linie. Napis Tapin z zachowaną kropką i półkolami nad „i”.</span
+          ></button
+        ><button
+          type="button"
+          class="option editorial"
+          data-key="editorial"
+          aria-pressed="false"
+          aria-label="Elegancki"
+        >
+          <span class="option-title">Elegancki<span class="selected"></span></span
+          ><span class="brand"
+            ><img
+              class="mark"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+              alt=""
+            /><span class="word"
+              >Tap<span class="signal-i"
+                >i<svg class="signal" viewBox="0 0 44 25" aria-hidden="true">
+                  <path d="M10 22a12 12 0 0 1 24 0M2 22a20 20 0 0 1 40 0" /></svg></span
+              >n</span
+            ></span
+          ><span class="description"
+            >Delikatne szeryfy. Bardziej butikowy charakter, pasujący do studia ruchu.</span
+          ></button
+        ><button
+          type="button"
+          class="option compact"
+          data-key="compact"
+          aria-pressed="false"
+          aria-label="Zwarty"
+        >
+          <span class="option-title">Zwarty<span class="selected"></span></span
+          ><span class="brand"
+            ><img
+              class="mark"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+              alt=""
+            /><span class="word"
+              >Tap<span class="signal-i"
+                >i<svg class="signal" viewBox="0 0 44 25" aria-hidden="true">
+                  <path d="M10 22a12 12 0 0 1 24 0M2 22a20 20 0 0 1 40 0" /></svg></span
+              >n</span
+            ></span
+          ><span class="description"
+            >Geometryczne, wąskie litery. Krótki i zdecydowany znak, dobrze widoczny w małym
+            nagłówku.</span
+          >
+        </button>
+      </section>
+      <p class="recommendation">
+        Moja propozycja: <strong>Miękki</strong> — czytelniejszy od obecnego napisu i spójny z
+        zaokrąglonymi elementami aplikacji.
+      </p>
+      <section class="preview-area">
+        <div class="preview-copy">
+          <h2>Tak wygląda w aplikacji</h2>
+          <p id="selection" aria-live="polite">
+            Miękki — zaokrąglone litery, kropka i półkola nad „i”.
+          </p>
+          <p class="note">
+            Podgląd proporcji nagłówka. Wszystkie warianty używają tego samego symbolu dłoni;
+            propozycje zmieniają tylko napis.
+          </p>
+        </div>
+        <div class="phone">
+          <div class="brand soft" id="preview-brand">
+            <img
+              class="mark"
+              src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRhcCBpbiI+DQogIDxkZWZzPg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3VyZmFjZSIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZjRmNmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNlNmVhZjAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjZWRiZTIiLz48L2xpbmVhckdyYWRpZW50Pg0KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW5rIiB4Mj0iLjgiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjNDM1ZDc1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQ5ZmE3Ii8+PC9saW5lYXJHcmFkaWVudD4NCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjNzljOGM1IiBzdG9wLW9wYWNpdHk9Ii43OCIvPjxzdG9wIG9mZnNldD0iLjQyIiBzdG9wLWNvbG9yPSIjOTlkMWQzIiBzdG9wLW9wYWNpdHk9Ii40Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYWZkOWQ4IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50Pg0KICAgIDxtYXNrIGlkPSJvdXRzaWRlLWhhbmQiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0id2hpdGUiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGQ9Ik0yMzUgMzc3bC03Ni04M2MtMjQtMjcgNy01MyAyNy0zMmwyMyAyNFYxNjlhMjIgMjIgMCAwIDEgNDQgMHYxMDQtMzdhMjEgMjEgMCAwIDEgNDIgMHY0Mi0yNWEyMSAyMSAwIDAgMSA0MiAwdjMyLTE0YTIwIDIwIDAgMCAxIDQwIDB2NzZaIiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIyMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9tYXNrPg0KICA8L2RlZnM+DQogIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI3N1cmZhY2UpIi8+DQogIDxjaXJjbGUgY3g9IjIyNCIgY3k9IjE2OSIgcj0iMTE4IiBmaWxsPSJ1cmwoI2xpZ2h0KSIgbWFzaz0idXJsKCNvdXRzaWRlLWhhbmQpIi8+DQogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSI0OTQiIGhlaWdodD0iNDk0IiByeD0iMTA4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuODUiIHN0cm9rZS13aWR0aD0iNSIvPg0KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNyAxNCkiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+DQogICAgPHBhdGggZD0iTTE3MyAxOTB2LTI1YTU4IDU4IDAgMCAxIDExNiAwdjI1IiBzdHJva2U9IiM4N2I4YmMiIHN0cm9rZS13aWR0aD0iMTciLz4NCiAgICA8cGF0aCBkPSJNMjM1IDM3N2wtNzYtODNjLTI0LTI3IDctNTMgMjctMzJsMjMgMjRWMTY5YTIyIDIyIDAgMCAxIDQ0IDB2MTA0LTM3YTIxIDIxIDAgMCAxIDQyIDB2NDItMjVhMjEgMjEgMCAwIDEgNDIgMHYzMi0xNGEyMCAyMCAwIDAgMSA0MCAwdjc2IiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIyMiIvPg0KICA8L2c+DQo8L3N2Zz4NCg=="
+              alt=""
+            /><span class="word"
+              >Tap<span class="signal-i"
+                >i<svg class="signal" viewBox="0 0 44 25" aria-hidden="true">
+                  <path d="M10 22a12 12 0 0 1 24 0M2 22a20 20 0 0 1 40 0" /></svg></span
+              >n</span
+            >
+          </div>
+          <div class="studio">
+            <h3>Twoje studio</h3>
+            <div class="metrics">
+              <span><b>—</b>Łącznie</span><span><b>—</b>Ten tydzień</span
+              ><span><b>—</b>Zapisy</span>
+            </div>
+          </div>
+          <div class="card">
+            <span class="tag">Ogłoszenie</span>
+            <div class="skeleton"></div>
+            <div class="skeleton short"></div>
+            <div class="preview-button">Zobacz ogłoszenie</div>
+          </div>
+          <p class="preview-caption">Makieta nagłówka — bez danych studia</p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const variants = [
+        {
+          key: 'soft',
+          name: 'Miękki',
+          text: 'Tapin',
+          description:
+            'Zaokrąglone litery, mocniejszy rysunek i spokojne proporcje. Najbliżej miękkiego stylu aplikacji.',
+        },
+        {
+          key: 'clear',
+          name: 'Prosty',
+          text: 'Tapin',
+          description:
+            'Lekki krój i delikatne linie. Napis Tapin z zachowaną kropką i półkolami nad „i”.',
+        },
+        {
+          key: 'editorial',
+          name: 'Elegancki',
+          text: 'Tapin',
+          description: 'Delikatne szeryfy. Bardziej butikowy charakter, pasujący do studia ruchu.',
+        },
+        {
+          key: 'compact',
+          name: 'Zwarty',
+          text: 'Tapin',
+          description:
+            'Geometryczne, wąskie litery. Krótki i zdecydowany znak, dobrze widoczny w małym nagłówku.',
+        },
+      ];
+      for (const button of document.querySelectorAll('.option'))
+        button.addEventListener('click', () => {
+          const selected = variants.find((v) => v.key === button.dataset.key);
+          for (const option of document.querySelectorAll('.option')) {
+            const active = option === button;
+            option.setAttribute('aria-pressed', String(active));
+            option.querySelector('.selected').textContent = active ? 'W podglądzie' : '';
+          }
+          const brand = document.querySelector('#preview-brand');
+          brand.className = 'brand ' + selected.key;
+          document.querySelector('#selection').textContent =
+            selected.name + ' — ' + selected.description;
+        });
+    </script>
+  </body>
+</html>

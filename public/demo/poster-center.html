@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podgląd plakatów — wyśrodkowany tekst</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px; background: #e8eaed; font-family: Manrope, system-ui, sans-serif; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #5c6570; margin: 0 0 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 20px; }
+  canvas { width: 280px; height: auto; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  .cap { font-size: 13px; text-align: center; margin-top: 8px; color: #5c6570; }
+  .err { color: #b00020; }
+</style>
+</head>
+<body>
+  <h1>Plakaty lokalnie — tekst na środku</h1>
+  <p>Krótki vs długi tekst. Nie na produkcji — tylko podgląd.</p>
+  <div class="row" id="row"></div>
+  <script type="module">
+    const v = Date.now();
+    const { drawPoster, loadArt } = await import(`../js/poster.js?v=${v}`);
+    const { formatPrice } = await import(`../js/price.js?v=${v}`);
+
+    const samples = [
+      {
+        label: "Krótki · Rośliny",
+        look: { layout: "plants", colour: "mięta" },
+        a: {
+          title: "Warsztaty weekend",
+          whenText: "Sobota 10:00 · 120 min",
+          signupsUntil: "2026-09-12",
+          body: "Mata we własnym zakresie.",
+          price: "120",
+        },
+      },
+      {
+        label: "Długi · Wieczór",
+        look: { layout: "night", colour: "wrzos" },
+        a: {
+          title: "Wieczorne flow na macie i przy ścianie — poziom średni",
+          whenText: "Czwartek 19:00–20:15\nSobota 11:00–12:30\nNiedziela 17:00",
+          signupsUntil: "2026-09-18",
+          body: "Praca z oddechem, mobilność bioder i spokojne przejścia. Przyjdź 10 minut wcześniej. Zabierz wygodne ubranie i butelkę wody.",
+          price: "90",
+        },
+      },
+      {
+        label: "Wizytówka · Na macie",
+        look: { layout: "mat", colour: "denim" },
+        a: {
+          title: "Co u nas teraz",
+          whenText: "Zajęcia w tygodniu",
+          body: "Zapisy u nas na miejscu albo na grupie.",
+          price: "80",
+        },
+      },
+    ];
+
+    const row = document.getElementById("row");
+    try {
+      for (const sample of samples) {
+        const wrap = document.createElement("div");
+        const canvas = document.createElement("canvas");
+        const art = await loadArt(sample.look.layout);
+        drawPoster(canvas, sample.a, "Pilates", sample.look, {
+          artImage: art,
+          priceText: formatPrice(sample.a.price),
+          deadlineText: sample.a.signupsUntil ? "12 września" : "",
+        });
+        const cap = document.createElement("p");
+        cap.className = "cap";
+        cap.textContent = sample.label;
+        wrap.append(canvas, cap);
+        row.append(wrap);
+      }
+    } catch (error) {
+      const err = document.createElement("p");
+      err.className = "err";
+      err.textContent = String(error?.message || error);
+      row.append(err);
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

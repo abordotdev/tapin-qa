@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Podgląd rundy 2 — Tap In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="stylesheet" href="/css/panel.css" />
+  </head>
+  <body class="panel">
+    <div class="app" id="app"></div>
+    <script type="module">
+      const ui = await import("/js/panel-ui.js?v=" + Date.now());
+      const { drawPoster, loadArt } = await import("/js/poster.js?v=" + Date.now());
+      const { formatPrice } = await import("/js/price.js?v=" + Date.now());
+      const studio = {
+        name: "Studio Ani",
+        slug: "pilates",
+        standingText: "Zajęcia idą normalnie.",
+        views: 12,
+      };
+      const live = {
+        slug: "warsztat",
+        title: "Warsztat oddechu",
+        whenText: "Sobota 11:00 · 90 min\nŚroda 18:00 · 60 min",
+        signupsUntil: "2099-12-01",
+        price: "80",
+        goingCount: 3,
+        signupsEnabled: true,
+        layout: "plants",
+        colour: "turkus",
+        visibility: "live",
+      };
+      const taken = { ...live, slug: "stary", title: "Poranne maty", visibility: "off", signupsUntil: "2099-12-01" };
+      const app = document.getElementById("app");
+      const screen = new URLSearchParams(location.search).get("s") || "start";
+      if (screen === "new") {
+        app.replaceChildren(ui.topbar({ back: true, initial: "A", onAccount() {} }), ui.screenNew({
+          todayIso: "2026-09-09",
+          onSave: async () => {},
+          onPreview: async (fields) => {
+            const canvas = document.createElement("canvas");
+            const art = await loadArt(fields.layout);
+            drawPoster(canvas, fields, studio.name, { layout: fields.layout, colour: fields.colour }, {
+              artImage: art,
+              deadlineText: "1 grudnia 2099",
+              priceText: formatPrice(fields.price),
+            });
+            return canvas;
+          },
+        }));
+      } else if (screen === "ready") {
+        app.replaceChildren(ui.topbar({ back: true, initial: "A", onAccount() {} }), ui.screenReady({
+          announcement: live,
+          url: "https://tapin.app/pilates",
+          signups: [{ name: "Kasia", createdAt: "2026-09-09T10:00:00", status: "yes" }],
+          onWhatsApp() {},
+          onPoster() {},
+          onEdit() {},
+          onDelete() {},
+          onTakeDown() {},
+          onRestore() {},
+        }));
+      } else {
+        app.replaceChildren(ui.topbar({ back: false, initial: "A", onAccount() {} }), ui.screenStart({
+          studio,
+          announcements: [live, taken],
+          host: "tapin.app",
+          onOpen() { location.search = "s=ready"; },
+          onNew() { location.search = "s=new"; },
+          onReuse() {},
+          onBoard() {},
+        }));
+      }
+    </script>
+  </body>
+</html>
